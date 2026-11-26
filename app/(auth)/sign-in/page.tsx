@@ -61,7 +61,7 @@ export default function SignInPage() {
       const result = await signIn.email({
         email,
         password,
-        callbackURL: "/generate",
+        callbackURL: "/onboarding",
       });
       if (result.error) {
         setError(
@@ -84,7 +84,7 @@ export default function SignInPage() {
     try {
       await signIn.social({
         provider: "google",
-        callbackURL: "/generate",
+        callbackURL: "/onboarding",
       });
     } catch {
       setError("Failed to sign in with Google. Please try again.");
