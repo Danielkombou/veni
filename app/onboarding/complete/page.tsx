@@ -35,6 +35,10 @@ export default async function OnboardingCompletePage({
     });
 
     if (org?.subscriptionStatus === "ACTIVE") {
+      await prisma.user.update({
+        where: { id: session.user.id },
+        data: { onboardingCompleted: true, onboardingStep: 5 },
+      });
       statusMessage = `Your ${org.plan.toLowerCase()} plan is active. You’re ready to generate certificates.`;
     } else if (params.plan === "FREE_PILOT") {
       statusMessage =
