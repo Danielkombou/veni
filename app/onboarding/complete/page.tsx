@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+
+export default async function OnboardingCompletePage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    plan?: string;
+    organizationId?: string;
+    error?: string;
+  }>;
+}) {
+  const params = await searchParams;
+  const session = await auth.api.getSession({
+    headers: await import("next/headers").then((m) => m.headers()),
+  });
+
+  const error = params.error;
+  const orgId = params.organizationId;
+
+  let statusMessage = "Your onboarding is complete.";
+  let isSuccess = !error;
+
+  if (error) {
+    statusMessage =
+      "Payment was not completed. You can go back to onboarding and try again.";
+    isSuccess = false;
+  } else if (orgId && session?.user) {
+    const org = await prisma.organization.findFirst({
+      where: { id: orgId, ownerId: session.user.id },
+      select: { subscriptionStatus: true, plan: true },
+    });
+
+    if (org?.subscriptionStatus === "ACTIVE") {
+      statusMessage = `Your ${org.plan.toLowerCase()} plan is active. You’re ready to generate certificates.`;
+    } else if (params.plan === "FREE_PILOT") {
+      statusMessage =
+        "Your Free Pilot plan is active. You can generate up to 5 certificates for preview.";
+    } else {
+      statusMessage =
+        "Payment received. Your subscription is being activated. If it doesn’t update shortly, refresh this page.";
+    }
+  } else if (params.plan === "FREE_PILOT") {
+    statusMessage =
+      "Your Free Pilot plan is active. You can generate up to 5 certificates for preview.";
+  }
+
+  return (
+    <Card className="mx-auto w-full max-w-xl">
+      <CardHeader>
+        <CardTitle className="text-2xl">
+          {isSuccess ? "Onboarding complete" : "Payment incomplete"}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-4">
+        <p className="text-muted-foreground">{statusMessage}</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button render={<Link href="/generate" />} className="sm:flex-1">
+            Go to generator
+          </Button>
+          <Button
+            variant="outline"
+            render={<Link href="/onboarding" />}
+            className="sm:flex-1"
+          >
+            {isSuccess ? "View onboarding" : "Retry onboarding"}
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
