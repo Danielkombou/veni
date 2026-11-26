@@ -1,11 +1,11 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 import { formatCertificateName } from "@/lib/nameFormat";
+import { cn } from "@/lib/utils";
 
 interface StepPreviewProps {
   step: number;
@@ -22,6 +22,8 @@ interface StepPreviewProps {
   generationProgress: number;
   onGenerate: () => void;
   onCancel?: () => void;
+  isFreeTier?: boolean;
+  freeTierLimit?: number;
 }
 
 const FONT_OPTIONS = [
@@ -51,6 +53,8 @@ export function StepPreview({
   generationProgress,
   onGenerate,
   onCancel,
+  isFreeTier = false,
+  freeTierLimit = 5,
 }: StepPreviewProps) {
   if (step < 4) return null;
 
@@ -75,6 +79,11 @@ export function StepPreview({
     const descent = metrics.fontBoundingBoxDescent || previewFontSize * 0.2;
     baselineOffset = (previewFontSize + ascent - descent) / 2;
   }
+
+  const effectiveCount = isFreeTier
+    ? Math.min(recipients.length, freeTierLimit)
+    : recipients.length;
+  const isOverFreeLimit = isFreeTier && recipients.length > freeTierLimit;
 
   return (
     <div
@@ -110,12 +119,17 @@ export function StepPreview({
               {FONT_OPTIONS.map(({ value, label }) => (
                 <label
                   key={value}
+                  htmlFor={`font-${value}`}
                   className={cn(
                     "inline-flex items-center gap-2 cursor-pointer text-sm",
                     fontFamily === value && "font-semibold text-primary",
                   )}
                 >
-                  <RadioGroupItem value={value} className="sr-only" />
+                  <RadioGroupItem
+                    id={`font-${value}`}
+                    value={value}
+                    className="sr-only"
+                  />
                   {label}
                 </label>
               ))}
@@ -167,9 +181,23 @@ export function StepPreview({
             </div>
           </div>
 
-          <div className="text-sm font-medium text-muted-foreground">
-            Total Names Ready:{" "}
-            <strong className="text-primary">{recipients.length}</strong>
+          <div className="flex flex-col gap-2">
+            <div className="text-sm font-medium text-muted-foreground">
+              Total Names Ready:{" "}
+              <strong className="text-primary">{recipients.length}</strong>
+              {isOverFreeLimit && (
+                <span className="text-muted-foreground">
+                  {" "}
+                  (free plan generates up to {freeTierLimit})
+                </span>
+              )}
+            </div>
+            {isFreeTier && (
+              <p className="text-sm text-muted-foreground">
+                Free plan: you can generate up to {freeTierLimit} certificates
+                for preview. Downloads are available on paid plans.
+              </p>
+            )}
           </div>
 
           {isGenerating && (
@@ -204,13 +232,14 @@ export function StepPreview({
           >
             {isGenerating
               ? "Generating Certificates..."
-              : `Generate All ${recipients.length} Certificates`}
+              : `Generate ${effectiveCount} Certificate${effectiveCount === 1 ? "" : "s"}`}
           </Button>
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-medium">
           <span className="min-w-0">
-            Successfully generated {recipients.length} certificates
+            Successfully generated {effectiveCount} certificate
+            {effectiveCount === 1 ? "" : "s"}
           </span>
           <Button variant="outline" size="xs" onClick={onCancel ?? (() => {})}>
             Edit
