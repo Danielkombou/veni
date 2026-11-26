@@ -95,13 +95,24 @@ export const reconcileFapshiPayment = inngest.createFunction(
           });
         }
 
-        await prisma.organization.update({
+        const org = await prisma.organization.update({
           where: { id: updatedPayment.organizationId },
           data: {
             subscriptionStatus: "ACTIVE",
             plan: plan ?? undefined,
           },
+          select: { ownerId: true },
         });
+
+        if (org.ownerId) {
+          await prisma.user.update({
+            where: { id: org.ownerId },
+            data: {
+              onboardingCompleted: true,
+              onboardingStep: 5,
+            },
+          });
+        }
 
         await prisma.auditEvent.create({
           data: {
