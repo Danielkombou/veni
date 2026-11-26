@@ -17,27 +17,30 @@ import {
   type Recipient,
 } from "@/lib/namesUtils";
 import {
-  downloadSinglePDF,
-  downloadZipFallback,
-  streamZipToDisk,
-  supportsStreamingZip,
-} from "@/lib/zipUtils";
-import {
   estimateGenerationMemory,
+  type GeneratedPdf,
+  type GenerateParams,
   generateAllPdfs,
   MEMORY_ALERT_MESSAGE,
   OOM_WARNING_THRESHOLD,
-  type GenerateParams,
-  type GeneratedPdf,
 } from "@/lib/pdfGenerate";
 import {
   getImageTemplate,
   isPdfFile,
   type TemplateImage,
 } from "@/lib/templateUtils";
+import {
+  downloadSinglePDF,
+  downloadZipFallback,
+  streamZipToDisk,
+  supportsStreamingZip,
+} from "@/lib/zipUtils";
 
 const LOAD_FAILED_MESSAGE =
   "Sorry, this template could not be loaded. Please try a different file.";
+
+const FREE_TIER_CERT_LIMIT = 5;
+const IS_FREE_TIER = true;
 
 interface TemplateSize {
   width: number;
@@ -155,9 +158,14 @@ export default function GeneratePage() {
   const handleGenerate = useCallback(async () => {
     if (recipients.length === 0) return;
 
+    const effectiveRecipients =
+      IS_FREE_TIER && recipients.length > FREE_TIER_CERT_LIMIT
+        ? recipients.slice(0, FREE_TIER_CERT_LIMIT)
+        : recipients;
+
     const estimatedBytes = estimateGenerationMemory(
       templateDataUrl,
-      recipients.length,
+      effectiveRecipients.length,
     );
     if (estimatedBytes > OOM_WARNING_THRESHOLD) {
       const confirmGenerate = window.confirm(
@@ -173,7 +181,7 @@ export default function GeneratePage() {
 
     try {
       const params: GenerateParams = {
-        recipients,
+        recipients: effectiveRecipients,
         nameColumn,
         nameFormatOpts,
         templateDataUrl,
@@ -222,6 +230,7 @@ export default function GeneratePage() {
   }, []);
 
   const handleDownloadZip = useCallback(async () => {
+    if (IS_FREE_TIER) return;
     if (generatedPdfs.length === 0) return;
     setIsDownloading(true);
     try {
@@ -243,6 +252,7 @@ export default function GeneratePage() {
   }, [generatedPdfs]);
 
   const handleDownloadSingle = useCallback(async () => {
+    if (IS_FREE_TIER) return;
     if (generatedPdfs.length === 0) return;
     setIsDownloading(true);
     try {
@@ -329,16 +339,19 @@ export default function GeneratePage() {
         generationProgress={generationProgress}
         onGenerate={handleGenerate}
         onCancel={handleCancel}
+        isFreeTier={IS_FREE_TIER}
+        freeTierLimit={FREE_TIER_CERT_LIMIT}
       />
 
       <StepDone
         step={step}
-        recipientCount={recipients.length}
+        recipientCount={generatedPdfs.length}
         generatedPdfs={generatedPdfs}
         onDownloadZip={handleDownloadZip}
         onDownloadSingle={handleDownloadSingle}
         onReset={handleReset}
         isDownloading={isDownloading}
+        isFreeTier={IS_FREE_TIER}
       />
     </section>
   );
