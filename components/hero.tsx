@@ -15,7 +15,11 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const PREVIEW_STEPS = [
-  { label: "Template Loaded", detail: "devcon_template.pdf · 300 DPI", done: true },
+  {
+    label: "Template Loaded",
+    detail: "devcon_template.pdf · 300 DPI",
+    done: true,
+  },
   { label: "Recipients Imported", detail: "248 names verified", done: true },
   { label: "Field Placement", detail: "Centred · Y 54%", active: true },
   { label: "Live Preview", detail: "1 of 248 shown", done: false },
@@ -249,7 +253,10 @@ export function Hero() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                      <Users className="size-3.5 text-primary" aria-hidden="true" />
+                      <Users
+                        className="size-3.5 text-primary"
+                        aria-hidden="true"
+                      />
                       Recipients (248)
                     </div>
                     <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
@@ -286,7 +293,10 @@ export function Hero() {
                       300 DPI PDFs
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <SlidersHorizontal className="size-3" aria-hidden="true" />
+                      <SlidersHorizontal
+                        className="size-3"
+                        aria-hidden="true"
+                      />
                       Title-cased
                     </span>
                     <span className="inline-flex items-center gap-1">
