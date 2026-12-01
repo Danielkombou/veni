@@ -1,4 +1,8 @@
 import { inngest } from "@/lib/inngest/client";
+import {
+  canGenerateCertificates,
+  FREE_PILOT_CERTIFICATE_LIMIT,
+} from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
 
 const CHUNK_SIZE = 50;
@@ -36,6 +40,25 @@ export const processCertificateBatch = inngest.createFunction(
         where: { batchId },
         orderBy: { createdAt: "asc" },
       });
+    });
+
+    await step.run("enforce-certificate-quota", async () => {
+      const org = await prisma.organization.findUnique({
+        where: { id: organizationId },
+        select: { plan: true, certificatesUsed: true },
+      });
+      if (!org) throw new Error("Organization not found");
+      if (
+        !canGenerateCertificates(
+          org.plan,
+          org.certificatesUsed,
+          recipients.length,
+        )
+      ) {
+        throw new Error(
+          `Free tier can generate up to ${FREE_PILOT_CERTIFICATE_LIMIT} certificate.`,
+        );
+      }
     });
 
     const totalChunks = Math.ceil(recipients.length / CHUNK_SIZE);
