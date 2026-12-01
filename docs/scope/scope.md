@@ -228,8 +228,8 @@ Fapshi provider adapter isolating API calls, payment link creation, webhook veri
 
 ### 22. Entitlement engine and plan enforcement · planned · needs a decision
 
-Central entitlement model resolving feature access and quotas from subscription state. Free Pilot: one trial batch max 3 certificates. Monthly/Yearly: paid entitlements. Server-side enforcement on generation actions.
-**Done when:** Entitlement checks gate certificate generation, Free Pilot enforces 3 cert limit, paid plans enforce their quotas, UI reflects current entitlement and remaining quota.
+Central entitlement model resolving feature access and quotas from subscription state. Free Pilot: one trial certificate (`FREE_PILOT_CERTIFICATE_LIMIT` in `lib/plans.ts`). Monthly/Yearly: paid entitlements. Server-side enforcement on generation actions. Free Pilot still cannot download.
+**Done when:** Entitlement checks gate certificate generation, Free Pilot enforces the 1 certificate limit, paid plans enforce their quotas, UI reflects current entitlement and remaining quota.
 - [ ] Design it (spec): `/solution-architect entitlement engine and plan enforcement`
 
 ## Pilot Certificate
