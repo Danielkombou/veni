@@ -41,15 +41,14 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
                 />
               </button>
             </h3>
-            <div
+            <section
               id={panelId}
-              role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
               className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6"
             >
               {item.answer}
-            </div>
+            </section>
           </div>
         );
       })}
