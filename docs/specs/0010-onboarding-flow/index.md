@@ -112,7 +112,7 @@ Organization: created → plan=FREE_PILOT/TRIALING → (payment) → ACTIVE
 - onboardingCompleted = true only after step 5
 - orgSlug unique across all organizations
 - Only organization owner can create payment link
-- Free Pilot: certificatesUsed < 1, no batch generation, no download
+- Free Pilot: certificatesUsed < FREE_PILOT_CERTIFICATE_LIMIT (1, `lib/plans.ts`), no batch generation, no download
 - Payment link single-use; webhook idempotent on providerPaymentId
 
 **Security model**:
