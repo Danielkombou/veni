@@ -76,139 +76,150 @@ export function StepPreview({
     baselineOffset = (previewFontSize + ascent - descent) / 2;
   }
 
+  const active = step === 4;
+
   return (
-    <div
-      className={cn(
-        "rounded-lg border p-6 transition-colors lg:p-8",
-        step === 4
-          ? "border-primary/50 bg-card shadow-xl"
-          : "border-border bg-muted",
-      )}
-    >
-      <div className="mb-4 flex items-center gap-3 sm:gap-4">
-        <span className="rounded-md border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-sm font-bold text-primary">
+    <section className={cn("rounded-xl border p-6 transition-colors lg:p-8", active
+      ? "border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20"
+      : "border-border bg-muted")}>
+      <div className="mb-6 flex items-center gap-2 sm:gap-3">
+        <span className="inline-flex items-center rounded-md border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-sm font-bold text-primary">
           Step 4
         </span>
-        <h2 className="font-heading text-xl font-semibold">
-          Certificate Preview & Generation
+        <h2 className="font-heading text-xl font-semibold tracking-tight">
+          Certificate Preview &amp; Generation
         </h2>
       </div>
 
-      {step === 4 ? (
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-1 p-4 rounded-lg border border-border bg-muted">
-            <Label className="text-xs font-semibold uppercase text-muted-foreground">
-              Font Family
-            </Label>
-            <RadioGroup
-              value={fontFamily}
-              onValueChange={(v) =>
-                v && setFontFamily(v as "times" | "helvetica" | "courier")
-              }
-              className="flex flex-wrap gap-4"
-            >
-              {FONT_OPTIONS.map(({ value, label }) => (
-                <label
-                  key={value}
-                  className={cn(
-                    "inline-flex items-center gap-2 cursor-pointer text-sm",
-                    fontFamily === value && "font-semibold text-primary",
-                  )}
+      {active ? (
+        <div className="grid gap-8 lg:grid-cols-12">
+          <aside className="lg:col-span-4 space-y-6">
+            <div className="space-y-5">
+              <StepPreviewField title="Font family">
+                <RadioGroup
+                  value={fontFamily}
+                  onValueChange={(v) =>
+                    v && setFontFamily(v as "times" | "helvetica" | "courier")
+                  }
+                  className="flex flex-wrap gap-4"
                 >
-                  <RadioGroupItem value={value} className="sr-only" />
-                  {label}
-                </label>
-              ))}
-            </RadioGroup>
-          </div>
-
-          <div
-            className="certificate-mockup relative mx-auto w-full max-w-xl bg-white border-2 border-gray-300 rounded-xl shadow-2xl overflow-hidden"
-            style={{
-              aspectRatio: `${aspectRatio} / 1`,
-              backgroundImage: templateDataUrl
-                ? `url(${templateDataUrl})`
-                : undefined,
-              backgroundSize: "100% 100%",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
-          >
-            {!templateDataUrl && (
-              <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-200 flex flex-col items-center justify-center p-6 border-4 border-primary">
-                <span className="text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">
-                  Default Certificate Template
-                </span>
-                <span className="text-sm text-gray-400">
-                  Upload a custom template in Step 1 to use your design
-                </span>
+                  {FONT_OPTIONS.map(({ value, label }) => (
+                    <label
+                      key={value}
+                      className={cn(
+                        "inline-flex items-center gap-2 cursor-pointer text-sm rounded border border-transparent p-2 hover:border-border hover:bg-muted",
+                        fontFamily === value &&
+                          "border-primary/30 bg-primary/10 text-primary font-semibold",
+                      )}
+                    >
+                      <RadioGroupItem value={value} className="sr-only" />
+                      {label}
+                    </label>
+                  ))}
+                </RadioGroup>
               </div>
-            )}
-            <div
-              className="absolute w-full text-center pointer-events-none"
-              style={{
-                left: `${textPositions.name.x}%`,
-                top: `${textPositions.name.y}%`,
-                transform: "translate(-50%, 0)",
-              }}
-            >
-              <span
-                className="font-serif font-bold drop-shadow-sm inline-block px-2"
+            </div>
+
+            <div className="p-4 rounded-lg border border-border bg-muted">
+              <p className="text-xs font-semibold uppercase text-muted-foreground mb-3">
+                Ready to generate
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {recipients.length} certificate{recipients.length === 1 ? "" : "s"}
+                will be generated at the page size your template implies.
+              </p>
+            </div>
+          </aside>
+
+          <div className="lg:col-span-8 flex flex-col gap-4">
+            <div className="relative mx-auto w-full max-w-2xl">
+              <div
+                className="certificate-mockup relative mx-auto w-full bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden"
                 style={{
-                  fontSize: `${previewFontSize}px`,
-                  lineHeight: 1,
-                  color: nameColor,
-                  fontFamily: FONT_STACKS[fontFamily],
-                  transform: `translateY(${-baselineOffset}px)`,
+                  aspectRatio: `${aspectRatio} / 1`,
+                  backgroundImage: templateDataUrl
+                    ? `url(${templateDataUrl})`
+                    : undefined,
+                  backgroundSize: "100% 100%",
+                  backgroundPosition: "center",
+                  backgroundRepeat: "no-repeat",
                 }}
               >
-                {previewName}
-              </span>
-            </div>
-          </div>
-
-          <div className="text-sm font-medium text-muted-foreground">
-            Total Names Ready:{" "}
-            <strong className="text-primary">{recipients.length}</strong>
-          </div>
-
-          {isGenerating && (
-            <div className="w-full flex flex-col gap-2">
-              <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
-                <Progress
-                  value={generationProgress}
-                  className="h-3 rounded-full"
-                />
-              </div>
-              <div className="flex justify-between text-xs text-muted-foreground">
-                <span>Generating PDFs... {generationProgress}%</span>
-                {onCancel && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={onCancel}
-                    className="h-auto px-2 text-xs"
-                  >
-                    Cancel
-                  </Button>
+                {!templateDataUrl && (
+                  <div className="absolute inset-0 bg-gradient-to-br from-muted to-muted/50 flex flex-col items-center justify-center p-8 border-4 border-dashed border-border/50">
+                    <span className="text-xs uppercase tracking-widest text-muted-foreground font-bold mb-2">
+                      Default Certificate Template
+                    </span>
+                    <span className="text-sm text-muted-foreground/80">
+                      Upload a custom template in step 1 to use your design
+                    </span>
+                  </div>
                 )}
+                <div
+                  className="absolute w-full text-center pointer-events-none"
+                  style={{
+                    left: `${textPositions.name.x}%`,
+                    top: `${textPositions.name.y}%`,
+                    transform: "translate(-50%, 0)",
+                  }}
+                >
+                  <span
+                    className="font-serif font-bold drop-shadow-sm inline-block px-2"
+                    style={{
+                      fontSize: `${previewFontSize}px`,
+                      lineHeight: 1,
+                      color: nameColor,
+                      fontFamily: FONT_STACKS[fontFamily],
+                      transform: `translateY(${-baselineOffset}px)`,
+                    }}
+                  >
+                    {previewName}
+                  </span>
+                </div>
+              </div>
+
+              <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
+                <span className="text-xs font-medium text-muted-foreground">
+                  {recipients.length} names ready
+                </span>
               </div>
             </div>
-          )}
 
-          <Button
-            onClick={onGenerate}
-            disabled={isGenerating || recipients.length === 0}
-            className="h-auto w-full whitespace-normal py-4 text-center"
-            size="lg"
-          >
-            {isGenerating
-              ? "Generating Certificates..."
-              : `Generate All ${recipients.length} Certificates`}
-          </Button>
+            {isGenerating && (
+              <div className="w-full flex flex-col gap-2">
+                <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
+                  <Progress value={generationProgress} className="h-3 rounded-full" />
+                </div>
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Generating PDFs… {generationProgress}%</span>
+                  {onCancel && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={onCancel}
+                      className="h-auto px-2 text-xs"
+                    >
+                      Cancel
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <Button
+              onClick={onGenerate}
+              disabled={isGenerating || recipients.length === 0}
+              className="w-full py-4 text-center"
+              size="lg"
+            >
+              {isGenerating
+                ? "Generating Certificates…"
+                : `Generate All ${recipients.length} Certificates`}
+            </Button>
+          </div>
         </div>
       ) : (
-        <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-medium">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-medium text-muted-foreground">
           <span className="min-w-0">
             Successfully generated {recipients.length} certificates
           </span>
@@ -217,6 +228,17 @@ export function StepPreview({
           </Button>
         </div>
       )}
+    </section>
+  );
+}
+
+function StepPreviewField({ children, title }: { children: React.ReactNode; title: string }) {
+  return (
+    <div className="space-y-2">
+      <Label className="text-xs font-semibold uppercase text-muted-foreground">
+        {title}
+      </Label>
+      {children}
     </div>
   );
 }
