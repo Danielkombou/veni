@@ -270,6 +270,12 @@ Commit **per file changed** — one file = one commit, immediately after the edi
 multiple files into a single commit. Message should describe the change to that file. If the same
 file is edited multiple times during a session, each edit gets its own commit.
 
+## Pull requests
+
+Every feature, fix, or update — even the smallest — ships as a GitHub pull request.
+Never land meaningful work as a direct push to main. Keep the existing per-file commit
+rule unchanged.
+
 ## Agent skills
 
 - [tailwindcss](file:///home/afuhflynn/.agents/skills/tailwindcss/SKILL): Tailwind CSS 4
