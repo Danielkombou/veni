@@ -64,10 +64,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-7 md:flex"
-        >
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.label}
