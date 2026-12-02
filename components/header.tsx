@@ -17,11 +17,9 @@ import {
 import { signOut, useSession } from "@/lib/auth-client";
 
 const NAV_LINKS = [
-  { href: "/", label: "Product" },
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#who-its-for", label: "Who It's For" },
-  { href: "/#vision", label: "Our Vision" },
 ] as const;
 
 export function Header() {
