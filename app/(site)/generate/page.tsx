@@ -24,6 +24,7 @@ import {
   MEMORY_ALERT_MESSAGE,
   OOM_WARNING_THRESHOLD,
 } from "@/lib/pdfGenerate";
+import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
 import {
   getImageTemplate,
   isPdfFile,
@@ -39,7 +40,8 @@ import {
 const LOAD_FAILED_MESSAGE =
   "Sorry, this template could not be loaded. Please try a different file.";
 
-const FREE_TIER_CERT_LIMIT = 5;
+// Shared with server enforcement in lib/plans.ts so the UI cap cannot drift.
+const FREE_TIER_CERT_LIMIT = FREE_PILOT_CERTIFICATE_LIMIT;
 const IS_FREE_TIER = true;
 
 interface TemplateSize {
