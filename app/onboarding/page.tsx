@@ -20,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
 
 type Plan = "FREE_PILOT" | "MONTHLY" | "YEARLY";
 type OrgSize = "SIZE_1_10" | "SIZE_11_50" | "SIZE_51_200" | "SIZE_200_PLUS";
@@ -356,7 +357,7 @@ export default function OnboardingPage() {
                 {
                   value: "FREE_PILOT" as const,
                   title: "Free Pilot",
-                  desc: "Preview up to 5 certificates. No downloads.",
+                  desc: `Preview up to ${FREE_PILOT_CERTIFICATE_LIMIT} certificate${FREE_PILOT_CERTIFICATE_LIMIT === 1 ? "" : "s"}. No downloads.`,
                   price: "0 XAF",
                 },
                 {
