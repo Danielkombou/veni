@@ -260,6 +260,19 @@ Instrument the validation funnel: landing visits, sign ups, verifications, onboa
 **Done when:** Events fire at each funnel stage, dashboard shows conversion rates, Free-to-Paid conversion tracked, Yearly vs Monthly split visible, repeat usage measurable, data exportable for analysis.
 - [ ] Design it (spec): `/solution-architect usage analytics and funnel tracking`
 
+### 27. Modern UI pages and UX polish · planned · needs a decision
+
+Modernize the existing landing page and generator flow pages so they look current, feel easy to use, and avoid generic AI generated design. Covers the landing page, the five generator steps, shared shell, and the style guide page.
+**Done when:** Landing page renders a modern hero, workflow, pricing, FAQ with no raw colors; generator steps use consistent modern cards, spacing, and feedback states; all pages pass keyboard and screen reader checks; style guide documents the modern component variants; no AI slop visuals anywhere.
+- [ ] Design it (spec): `/solution-architect modern ui pages and ux polish`
+- [ ] Build it: `/feature-build modern ui pages and ux polish`
+   - [ ] Modern landing page hero, workflow, pricing, FAQ
+   - [ ] Modern generator step cards and feedback states
+   - [ ] Responsive mobile, tablet, desktop layouts
+   - [ ] Keyboard and screen reader checks
+- [ ] Verify it: `/verify-release modern ui pages and ux polish`
+- [ ] Test it: `/test-engineer modern ui pages and ux polish`
+
 ## Deferred
 
 Out of scope for the current build pass, kept so the plan stays honest.
