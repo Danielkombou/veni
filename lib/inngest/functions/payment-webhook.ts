@@ -1,3 +1,4 @@
+import type { Prisma } from "@/lib/generated/prisma";
 import { inngest } from "@/lib/inngest/client";
 import { prisma } from "@/lib/prisma";
 
@@ -64,7 +65,7 @@ export const reconcileFapshiPayment = inngest.createFunction(
         where: { id: payment.id },
         data: {
           status,
-          metadata: payload,
+          metadata: payload as Prisma.InputJsonObject,
           confirmedAt:
             status === "SUCCEEDED" ? new Date() : payment.confirmedAt,
         },
