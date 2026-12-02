@@ -104,7 +104,7 @@ describe("StepPreview component (AC-1, AC-9)", () => {
     render(<StepPreview {...defaultProps} step={4} />);
 
     const generateBtn = screen.getByRole("button", {
-      name: /generate all 3 certificates/i,
+      name: /generate 3 certificates/i,
     });
     expect(generateBtn).toBeInTheDocument();
     expect(generateBtn).not.toBeDisabled();
@@ -114,7 +114,7 @@ describe("StepPreview component (AC-1, AC-9)", () => {
     render(<StepPreview {...defaultProps} step={4} />);
 
     fireEvent.click(
-      screen.getByRole("button", { name: /generate all 3 certificates/i }),
+      screen.getByRole("button", { name: /generate 3 certificates/i }),
     );
     expect(defaultProps.onGenerate).toHaveBeenCalledTimes(1);
   });
@@ -123,7 +123,7 @@ describe("StepPreview component (AC-1, AC-9)", () => {
     render(<StepPreview {...defaultProps} step={4} recipients={[]} />);
 
     const generateBtn = screen.getByRole("button", {
-      name: /generate all 0 certificates/i,
+      name: /generate 0 certificates/i,
     });
     expect(generateBtn).toBeDisabled();
   });
