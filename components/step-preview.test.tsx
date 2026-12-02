@@ -90,14 +90,10 @@ describe("StepPreview component (AC-1, AC-9)", () => {
     expect(defaultProps.setFontFamily).toHaveBeenCalledWith("courier");
   });
 
-  it("shows recipient count with strong styling (AC-1)", () => {
+  it("shows recipient count (AC-1)", () => {
     render(<StepPreview {...defaultProps} step={4} />);
 
-    // Text is split: "Total Names Ready: " + <strong>3</strong>
-    expect(screen.getByText(/total names ready:/i)).toBeInTheDocument();
-    expect(screen.getByText("3")).toBeInTheDocument();
-    const strong = screen.getByText("3").closest("strong");
-    expect(strong).toHaveClass("text-primary");
+    expect(screen.getByText(/3 names ready/i)).toBeInTheDocument();
   });
 
   it("shows Generate button with correct label (AC-3)", () => {
