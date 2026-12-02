@@ -30,20 +30,22 @@ export function StepNames({
   const active = step === 2;
 
   return (
-    <section className={cn("rounded-xl border p-6 transition-colors lg:p-8", active
-      ? "border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20"
-      : "border-border bg-muted")}>
+    <section
+      className={cn(
+        "rounded-xl border p-6 transition-colors lg:p-8",
+        active
+          ? "border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20"
+          : "border-border bg-muted",
+      )}
+    >
       <div className="mb-6 flex items-center gap-2 sm:gap-3">
         <span className="inline-flex items-center rounded-md border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-sm font-bold text-primary">
           Step 2
         </span>
         <FileSpreadsheet className="size-5 shrink-0 text-primary" aria-hidden />
         <h2 className="font-heading text-xl font-semibold tracking-tight">
-          Upload Names File
+          Upload Names File (CSV / TXT)
         </h2>
-        <span className="ml-auto text-xs text-muted-foreground">
-          CSV, TXT or DOCX
-        </span>
       </div>
 
       {active ? (
@@ -59,12 +61,11 @@ export function StepNames({
           <span className="flex min-w-0 items-center gap-2">
             <FileSpreadsheet className="size-4 shrink-0" aria-hidden />
             <span className="truncate">
-              {spreadsheetFile?.name ?? "names.csv"}
+              {spreadsheetFile?.name ?? "names.csv"} ({recipientCount} names)
             </span>
-            <span className="text-muted-foreground/60">({recipientCount} names)</span>
           </span>
           <Button variant="outline" size="xs" onClick={onEdit}>
-            Change file
+            Change
           </Button>
         </div>
       )}
@@ -80,11 +81,7 @@ function StepNamesBody({
   onNext,
 }: Pick<
   StepNamesProps,
-  | "spreadsheetFile"
-  | "recipientCount"
-  | "isBusy"
-  | "onNamesPick"
-  | "onNext"
+  "spreadsheetFile" | "recipientCount" | "isBusy" | "onNamesPick" | "onNext"
 >) {
   const dragDepth = useRef(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -121,7 +118,14 @@ function StepNamesBody({
   };
 
   return (
-    <div className="flex flex-col gap-5" onDragEnter={handleDragEnter} onDragLeave={handleDragLeave} onDragOver={handleDragOver} onDrop={handleDrop}>
+    /* biome-ignore lint/a11y/noStaticElementInteractions: a drop target is not a control and has no role. The control is the file input inside it, which is what keyboard and screen reader users operate. */
+    <div
+      className="flex flex-col gap-5"
+      onDragEnter={handleDragEnter}
+      onDragLeave={handleDragLeave}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
+    >
       <input
         type="file"
         id="spreadsheet-upload"
@@ -143,7 +147,10 @@ function StepNamesBody({
           isBusy && "pointer-events-none opacity-60",
         )}
       >
-        <Upload className="mx-auto mb-3 size-10 shrink-0 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden />
+        <Upload
+          className="mx-auto mb-3 size-10 shrink-0 text-muted-foreground group-hover:text-primary transition-colors"
+          aria-hidden
+        />
         <p className="mb-1 text-base font-semibold text-foreground">
           <strong>Drop your names list here</strong>
         </p>
@@ -158,7 +165,7 @@ function StepNamesBody({
       </label>
 
       <p aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
-        {isBusy ? "Reading names file…" : ""}
+        {isBusy ? "Reading names file..." : ""}
       </p>
 
       <div className="flex items-center justify-between gap-4">
