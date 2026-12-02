@@ -13,14 +13,6 @@ export function Hero() {
 
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-primary uppercase">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-primary" />
-            </span>
-            Now Live — The Batch Certificate Engine for Event Organisers
-          </div>
-
           <h1 className="mt-6 font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]">
             Make every event easier to manage.
           </h1>
@@ -50,11 +42,6 @@ export function Hero() {
               See How It Works
             </Button>
           </div>
-
-          <p className="mt-4 text-xs text-muted-foreground">
-            Trusted by training academies, tech bootcamps, and event teams
-            &middot; Free Pilot includes 1 batch up to 3 certificates
-          </p>
         </div>
 
         {/* Workspace showcase */}
