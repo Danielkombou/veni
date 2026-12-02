@@ -1,11 +1,11 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 import { formatCertificateName } from "@/lib/nameFormat";
+import { cn } from "@/lib/utils";
 
 interface StepPreviewProps {
   step: number;
@@ -79,9 +79,14 @@ export function StepPreview({
   const active = step === 4;
 
   return (
-    <section className={cn("rounded-xl border p-6 transition-colors lg:p-8", active
-      ? "border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20"
-      : "border-border bg-muted")}>
+    <section
+      className={cn(
+        "rounded-xl border p-6 transition-colors lg:p-8",
+        active
+          ? "border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20"
+          : "border-border bg-muted",
+      )}
+    >
       <div className="mb-6 flex items-center gap-2 sm:gap-3">
         <span className="inline-flex items-center rounded-md border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-sm font-bold text-primary">
           Step 4
@@ -104,6 +109,7 @@ export function StepPreview({
                   className="flex flex-wrap gap-4"
                 >
                   {FONT_OPTIONS.map(({ value, label }) => (
+                    // biome-ignore lint/a11y/noLabelWithoutControl: Base UI's RadioGroupItem renders the input inside this label
                     <label
                       key={value}
                       className={cn(
@@ -117,7 +123,7 @@ export function StepPreview({
                     </label>
                   ))}
                 </RadioGroup>
-              </div>
+              </StepPreviewField>
             </div>
 
             <div className="p-4 rounded-lg border border-border bg-muted">
@@ -125,7 +131,8 @@ export function StepPreview({
                 Ready to generate
               </p>
               <p className="text-sm text-muted-foreground">
-                {recipients.length} certificate{recipients.length === 1 ? "" : "s"}
+                {recipients.length} certificate
+                {recipients.length === 1 ? "" : "s"}
                 will be generated at the page size your template implies.
               </p>
             </div>
@@ -188,7 +195,10 @@ export function StepPreview({
             {isGenerating && (
               <div className="w-full flex flex-col gap-2">
                 <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
-                  <Progress value={generationProgress} className="h-3 rounded-full" />
+                  <Progress
+                    value={generationProgress}
+                    className="h-3 rounded-full"
+                  />
                 </div>
                 <div className="flex justify-between text-xs text-muted-foreground">
                   <span>Generating PDFs… {generationProgress}%</span>
@@ -232,7 +242,13 @@ export function StepPreview({
   );
 }
 
-function StepPreviewField({ children, title }: { children: React.ReactNode; title: string }) {
+function StepPreviewField({
+  children,
+  title,
+}: {
+  children: React.ReactNode;
+  title: string;
+}) {
   return (
     <div className="space-y-2">
       <Label className="text-xs font-semibold uppercase text-muted-foreground">
