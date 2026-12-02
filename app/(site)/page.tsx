@@ -1,10 +1,8 @@
 import {
   AlertTriangle,
   Archive,
-  ArrowRight,
   Building2,
   Check,
-  CheckCircle2,
   Clock,
   Download,
   Eye,
@@ -125,41 +123,6 @@ const AUDIENCES = [
   },
 ] as const;
 
-const ROADMAP_PHASES = [
-  {
-    phase: "Phase 0",
-    status: "Active",
-    title: "Bulk Certificate Engine (Now)",
-    description:
-      "Upload templates, parse recipient rosters, position fields live, and stream ZIP exports.",
-    active: true,
-  },
-  {
-    phase: "Phase 1",
-    status: "Planned",
-    title: "Event Core & Registration",
-    description:
-      "Public event pages, attendee registration forms, roster ingestion, and analytics.",
-    active: false,
-  },
-  {
-    phase: "Phase 2",
-    status: "Planned",
-    title: "Event-Day Operations",
-    description:
-      "Mobile QR check-in, ticket validation, and live operational attendance dashboards.",
-    active: false,
-  },
-  {
-    phase: "Phase 3",
-    status: "Planned",
-    title: "Verifiable Credentials",
-    description:
-      "Digital verification links, secure credential hosting, and permanent attendee records.",
-    active: false,
-  },
-] as const;
-
 const PRICING = [
   {
     name: "Free Pilot",
@@ -250,9 +213,6 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-              How It Works
-            </p>
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               From template to batch in five steps
             </h2>
@@ -274,15 +234,12 @@ export default function HomePage() {
                 const Icon = step.icon;
                 return (
                   <li
-                    key={step.number}
-                    className="relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-xs transition-colors hover:border-primary/40"
+                    key={step.title}
+                    className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-xs"
                   >
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center justify-center gap-3">
                       <span className="relative z-10 flex size-10 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
                         <Icon className="size-4" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-xs font-bold text-muted-foreground">
-                        {step.number}
                       </span>
                     </div>
                     <h3 className="mt-5 font-heading text-base font-semibold text-foreground">
@@ -295,123 +252,6 @@ export default function HomePage() {
                 );
               })}
             </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* The Solution Split */}
-      <section className="px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
-          <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
-            <div className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-                The Solution
-              </p>
-              <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Enter Veni: One Workspace, Zero Manual Friction
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Replace fragile mail merges and repetitive manual edits with a
-                purpose-built certificate workspace. Upload once, verify live,
-                and export crisp batches without browser freezes.
-              </p>
-
-              <ul className="mt-6 space-y-2.5 text-sm text-foreground">
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2
-                    className="size-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span>300 DPI print-ready template rasterisation</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2
-                    className="size-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span>Automatic numbering removal and title casing</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2
-                    className="size-4 shrink-0 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span>Direct streaming ZIP export straight to disk</span>
-                </li>
-              </ul>
-
-              <Button
-                className="mt-7 h-10 rounded-lg px-5 text-sm font-medium tracking-normal normal-case text-white"
-                nativeButton={false}
-                render={<Link href="/generate" />}
-              >
-                Open Certificate Generator
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Button>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="space-y-4 rounded-xl border border-border bg-muted/40 p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-background p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <FileText className="size-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="font-mono text-xs font-semibold text-foreground">
-                        devcon_template_landscape.pdf
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        300 DPI &middot; Aspect-matched A4 Landscape
-                      </p>
-                    </div>
-                  </div>
-                  <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
-                    Validated
-                  </span>
-                </div>
-
-                <div className="grid gap-3 rounded-lg border border-border bg-background p-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-                  <div className="rounded-md border border-border bg-muted/40 px-3 py-2">
-                    <p className="text-[11px] font-medium text-muted-foreground">
-                      Roster Column
-                    </p>
-                    <p className="mt-0.5 font-mono text-xs font-semibold text-foreground">
-                      &ldquo;Full Name&rdquo;
-                    </p>
-                  </div>
-                  <div className="hidden justify-center text-muted-foreground sm:flex">
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </div>
-                  <div className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2">
-                    <p className="text-[11px] font-medium text-primary">
-                      Certificate Field
-                    </p>
-                    <p className="mt-0.5 font-mono text-xs font-semibold text-foreground">
-                      [Participant Name]
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-lg border border-border bg-background p-4">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-medium text-foreground">
-                      Exporting 248 high-res certificates...
-                    </span>
-                    <span className="font-mono font-semibold text-primary">
-                      87%
-                    </span>
-                  </div>
-                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-muted">
-                    <div className="h-full w-[87%] rounded-full bg-primary" />
-                  </div>
-                  <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span>Streaming ZIP directly to disk</span>
-                    <span>216 / 248 PDFs ready</span>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -465,9 +305,6 @@ export default function HomePage() {
       <section id="why-veni" className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-              Product Capabilities
-            </p>
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Engineered for event operations
             </h2>
@@ -702,9 +539,6 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-              Who Veni Is For
-            </p>
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Built for teams issuing at scale
             </h2>
@@ -716,7 +550,6 @@ export default function HomePage() {
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {AUDIENCES.map((audience) => {
-              const Icon = audience.icon;
               return (
                 <div
                   key={audience.title}
@@ -732,94 +565,18 @@ export default function HomePage() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <Icon className="size-4" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h3 className="font-heading text-sm font-semibold leading-snug text-foreground">
-                          {audience.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                          {audience.description}
-                        </p>
-                      </div>
+                    <div>
+                      <h3 className="font-heading text-sm font-semibold leading-snug text-foreground">
+                        {audience.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        {audience.description}
+                      </p>
                     </div>
                   </div>
                 </div>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Our Broader Vision */}
-      <section id="vision" className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-              Our Broader Vision
-            </p>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              The road ahead: the connected event lifecycle
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              An honest blueprint from today&apos;s bulk certificate engine to a
-              unified event operations record.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {ROADMAP_PHASES.map((item) => (
-              <div
-                key={item.phase}
-                className={cn(
-                  "flex flex-col rounded-2xl border p-6 shadow-xs",
-                  item.active
-                    ? "border-primary bg-primary/5"
-                    : "border-border bg-card",
-                )}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={cn(
-                      "font-mono text-xs font-semibold",
-                      item.active ? "text-primary" : "text-muted-foreground",
-                    )}
-                  >
-                    {item.phase}
-                  </span>
-                  <span
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
-                      item.active
-                        ? "bg-primary/15 text-primary"
-                        : "bg-muted text-muted-foreground",
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "size-1.5 rounded-full",
-                        item.active ? "bg-primary" : "bg-muted-foreground/60",
-                      )}
-                    />
-                    {item.status}
-                  </span>
-                </div>
-                <h3 className="mt-4 font-heading text-base font-semibold text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mx-auto mt-8 max-w-2xl rounded-xl border border-border bg-muted/40 px-6 py-4 text-center text-sm font-medium text-foreground">
-            We start where the pain is real—certificates—then build the full
-            event record.
           </div>
         </div>
       </section>
@@ -831,9 +588,6 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-5xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-              Pricing
-            </p>
             <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Simple, transparent pricing
             </h2>
@@ -906,11 +660,6 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-
-          <p className="mt-8 text-center text-xs text-muted-foreground">
-            Supports MTN Mobile Money, Orange Money, and bank cards via Fapshi
-            &middot; No hidden fees.
-          </p>
         </div>
       </section>
 
@@ -943,7 +692,7 @@ export default function HomePage() {
                 Focus more on your events.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-background/70 dark:text-muted-foreground">
-                Start with our Free Pilot batch in seconds—no credit card or
+                Start with our Free Pilot batch in seconds-no credit card or
                 complex setup required.
               </p>
               <Button
