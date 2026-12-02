@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { formatCertificateName } from "@/lib/nameFormat";
+import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 interface StepPreviewProps {
@@ -54,7 +55,7 @@ export function StepPreview({
   onGenerate,
   onCancel,
   isFreeTier = false,
-  freeTierLimit = 5,
+  freeTierLimit = FREE_PILOT_CERTIFICATE_LIMIT,
 }: StepPreviewProps) {
   if (step < 4) return null;
 
@@ -194,7 +195,8 @@ export function StepPreview({
             </div>
             {isFreeTier && (
               <p className="text-sm text-muted-foreground">
-                Free plan: you can generate up to {freeTierLimit} certificates
+                Free plan: you can generate up to {freeTierLimit} certificate
+                {freeTierLimit === 1 ? "" : "s"}
                 for preview. Downloads are available on paid plans.
               </p>
             )}
