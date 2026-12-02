@@ -2,7 +2,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { auth } from "@/lib/auth";
+import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
+
+const FREE_PILOT_ACTIVE_MESSAGE = `Your Free Pilot plan is active. You can generate up to ${FREE_PILOT_CERTIFICATE_LIMIT} certificate${FREE_PILOT_CERTIFICATE_LIMIT === 1 ? "" : "s"} for preview.`;
 
 export default async function OnboardingCompletePage({
   searchParams,
@@ -41,15 +44,13 @@ export default async function OnboardingCompletePage({
       });
       statusMessage = `Your ${org.plan.toLowerCase()} plan is active. You’re ready to generate certificates.`;
     } else if (params.plan === "FREE_PILOT") {
-      statusMessage =
-        "Your Free Pilot plan is active. You can generate up to 5 certificates for preview.";
+      statusMessage = FREE_PILOT_ACTIVE_MESSAGE;
     } else {
       statusMessage =
         "Payment received. Your subscription is being activated. If it doesn’t update shortly, refresh this page.";
     }
   } else if (params.plan === "FREE_PILOT") {
-    statusMessage =
-      "Your Free Pilot plan is active. You can generate up to 5 certificates for preview.";
+    statusMessage = FREE_PILOT_ACTIVE_MESSAGE;
   }
 
   return (
