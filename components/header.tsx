@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -34,8 +35,8 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-border bg-background px-4 py-4 sm:px-6 sm:py-5 lg:px-12">
+      <div className="flex items-center justify-between gap-4">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5"
@@ -55,60 +56,53 @@ export function Header() {
             width={116}
             height={85}
             priority
-            className="hidden h-7 w-auto rounded-sm dark:block"
+            className="hidden h-7 w-auto dark:block"
           />
           <span className="font-heading text-xl font-bold tracking-tight text-foreground">
             Veni
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2.5">
-          <div className="hidden items-center gap-2.5 md:flex">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-6 sm:flex"
+          >
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
             {isPending ? (
-              <div className="h-9 w-20 animate-pulse rounded-lg bg-muted" />
+              <div className="h-10 w-20 animate-pulse bg-muted" />
             ) : session?.user ? (
               <div className="flex items-center gap-3">
                 <span className="hidden text-sm text-muted-foreground lg:inline">
                   {session.user.name || session.user.email}
                 </span>
-                <Button
-                  variant="outline"
-                  className="h-9 rounded-lg px-4 text-sm font-medium tracking-normal normal-case"
-                  onClick={handleSignOut}
-                >
+                <Button variant="outline" onClick={handleSignOut}>
                   Sign out
                 </Button>
               </div>
             ) : (
               <Button
                 variant="outline"
-                className="h-9 rounded-lg px-4 text-sm font-medium tracking-normal normal-case"
                 nativeButton={false}
                 render={<Link href="/sign-in" />}
               >
-                Sign In
+                Login
               </Button>
             )}
-            <Button
-              className="h-9 rounded-lg px-4 text-sm font-medium tracking-normal normal-case text-white shadow-xs"
-              nativeButton={false}
-              render={<Link href="/generate" />}
-            >
+            <Button nativeButton={false} render={<Link href="/generate" />}>
               Get Certified Now
             </Button>
-          </div>
+          </nav>
+
+          <ThemeToggle />
 
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <SheetTrigger
@@ -116,7 +110,7 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="rounded-lg md:hidden"
+                  className="sm:hidden"
                   aria-label="Open menu"
                 >
                   <Menu className="size-5" aria-hidden="true" />
@@ -145,29 +139,29 @@ export function Header() {
               </SheetHeader>
               <nav
                 aria-label="Mobile"
-                className="flex flex-col gap-1.5 px-6 pb-8"
+                className="flex flex-col gap-2 px-8 pb-8"
               >
                 {NAV_LINKS.map((link) => (
                   <Link
                     key={link.label}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                    className="px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                   >
                     {link.label}
                   </Link>
                 ))}
-                <div className="my-3 border-t border-border" />
+                <div className="my-2 border-t border-border" />
                 {isPending ? (
-                  <div className="h-10 w-full animate-pulse rounded-lg bg-muted" />
+                  <div className="h-10 w-full animate-pulse bg-muted" />
                 ) : session?.user ? (
-                  <div className="flex flex-col gap-2.5">
+                  <div className="flex flex-col gap-3">
                     <p className="px-3 text-sm text-muted-foreground">
                       {session.user.name || session.user.email}
                     </p>
                     <Button
                       variant="outline"
-                      className="h-10 w-full rounded-lg text-sm font-medium tracking-normal normal-case"
+                      className="w-full"
                       onClick={handleSignOut}
                     >
                       Sign out
@@ -176,16 +170,16 @@ export function Header() {
                 ) : (
                   <Button
                     variant="outline"
-                    className="h-10 w-full rounded-lg text-sm font-medium tracking-normal normal-case"
+                    className="w-full"
                     nativeButton={false}
                     render={<Link href="/sign-in" />}
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    Sign In
+                    Login
                   </Button>
                 )}
                 <Button
-                  className="mt-2 h-10 w-full rounded-lg text-sm font-medium tracking-normal normal-case text-white"
+                  className="w-full"
                   nativeButton={false}
                   render={<Link href="/generate" />}
                   onClick={() => setMobileMenuOpen(false)}
