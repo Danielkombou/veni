@@ -145,10 +145,7 @@ export function StepPreview({
                 {effectiveCount === 1 ? "" : "s"}
                 will be generated at the page size your template implies.
                 {isOverFreeLimit && (
-                  <span>
-                    {" "}
-                    (free plan generates up to {freeTierLimit})
-                  </span>
+                  <span> (free plan generates up to {freeTierLimit})</span>
                 )}
               </p>
               {isFreeTier && (
