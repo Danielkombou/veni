@@ -14,7 +14,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+    <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card shadow-xs">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const panelId = `faq-panel-${index}`;
