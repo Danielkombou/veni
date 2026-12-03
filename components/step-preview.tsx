@@ -91,17 +91,17 @@ export function StepPreview({
   return (
     <section
       className={cn(
-        "rounded-xl border p-6 transition-colors lg:p-8",
+        "rounded-lg border p-6 transition-colors lg:p-8",
         active
-          ? "border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20"
+          ? "border-primary/50 bg-card shadow-xl"
           : "border-border bg-muted",
       )}
     >
-      <div className="mb-6 flex items-center gap-2 sm:gap-3">
+      <div className="mb-4 flex items-center gap-3 sm:gap-4">
         <span className="inline-flex items-center rounded-md border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-sm font-bold text-primary">
           Step 4
         </span>
-        <h2 className="font-heading text-xl font-semibold tracking-tight">
+        <h2 className="font-heading text-xl font-semibold">
           Certificate Preview &amp; Generation
         </h2>
       </div>
@@ -164,7 +164,7 @@ export function StepPreview({
           <div className="lg:col-span-8 flex flex-col gap-4">
             <div className="relative mx-auto w-full max-w-2xl">
               <div
-                className="certificate-mockup relative mx-auto w-full bg-white border border-gray-200 rounded-2xl shadow-xl overflow-hidden"
+                className="certificate-mockup relative mx-auto w-full overflow-hidden rounded-lg border border-border bg-card shadow-xl"
                 style={{
                   aspectRatio: `${aspectRatio} / 1`,
                   backgroundImage: templateDataUrl
@@ -176,11 +176,11 @@ export function StepPreview({
                 }}
               >
                 {!templateDataUrl && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-muted to-muted/50 flex flex-col items-center justify-center p-8 border-4 border-dashed border-border/50">
-                    <span className="text-xs uppercase tracking-widest text-muted-foreground font-bold mb-2">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center border-4 border-dashed border-border/50 bg-muted/40 p-8">
+                    <span className="mb-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
                       Default Certificate Template
                     </span>
-                    <span className="text-sm text-muted-foreground/80">
+                    <span className="text-sm text-muted-foreground">
                       Upload a custom template in step 1 to use your design
                     </span>
                   </div>
