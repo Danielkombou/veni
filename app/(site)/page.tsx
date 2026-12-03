@@ -207,13 +207,10 @@ export default function HomePage() {
       <Hero />
 
       {/* How It Works */}
-      <section
-        id="how-it-works"
-        className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
-      >
+      <section id="how-it-works" className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               From template to batch in five steps
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -235,10 +232,10 @@ export default function HomePage() {
                 return (
                   <li
                     key={step.title}
-                    className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-xs"
+                    className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-xs"
                   >
                     <div className="flex items-center justify-center gap-3">
-                      <span className="relative z-10 flex size-10 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary">
+                      <span className="relative z-10 flex size-10 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
                     </div>
@@ -257,13 +254,13 @@ export default function HomePage() {
       </section>
 
       {/* The Operational Friction */}
-      <section className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <section className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold tracking-widest text-primary uppercase">
               The Operational Friction
             </p>
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Why event operations feel so fragmented
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -278,11 +275,11 @@ export default function HomePage() {
               return (
                 <div
                   key={item.title}
-                  className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-xs"
+                  className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-xs"
                 >
                   <div
                     className={cn(
-                      "flex size-10 items-center justify-center rounded-xl",
+                      "flex size-10 items-center justify-center rounded-lg",
                       item.iconBg,
                     )}
                   >
@@ -302,10 +299,10 @@ export default function HomePage() {
       </section>
 
       {/* Product Capabilities */}
-      <section id="why-veni" className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <section id="why-veni" className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Engineered for event operations
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -316,9 +313,9 @@ export default function HomePage() {
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {/* 1. Template Management */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
               <div className="border-b border-border bg-muted/35 p-5">
-                <div className="rounded-xl border border-border bg-background p-4">
+                <div className="rounded-lg border border-border bg-background p-4">
                   <div className="flex items-center gap-2.5">
                     <FileText
                       className="size-4 shrink-0 text-primary"
@@ -328,17 +325,17 @@ export default function HomePage() {
                       devcon_template.pdf
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] text-muted-foreground">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     300 DPI &middot; 19.8 MB &middot; Landscape
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-[10px] font-medium text-foreground">
+                    <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground">
                       PDF
                     </span>
-                    <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-[10px] font-medium text-foreground">
+                    <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground">
                       PNG
                     </span>
-                    <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-[10px] font-medium text-foreground">
+                    <span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs font-medium text-foreground">
                       JPG
                     </span>
                   </div>
@@ -356,9 +353,9 @@ export default function HomePage() {
             </div>
 
             {/* 2. Recipient Parsing */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
               <div className="border-b border-border bg-muted/35 p-5">
-                <div className="rounded-xl border border-border bg-background p-3">
+                <div className="rounded-lg border border-border bg-background p-3">
                   <div className="divide-y divide-border text-xs">
                     {[
                       { name: "Amadou Diallo", status: "Active" },
@@ -372,14 +369,14 @@ export default function HomePage() {
                         <span className="font-medium text-foreground">
                           {row.name}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary">
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
                           <Check className="size-3" aria-hidden="true" />
                           {row.status}
                         </span>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-2 text-[11px] text-muted-foreground">
+                  <p className="mt-2 text-xs text-muted-foreground">
                     248 records imported &middot; Numbering stripped
                   </p>
                 </div>
@@ -396,13 +393,13 @@ export default function HomePage() {
             </div>
 
             {/* 3. Smart Typography */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
               <div className="border-b border-border bg-muted/35 p-5">
-                <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-background p-4">
-                  <span className="rounded-sm border border-primary/50 bg-primary/10 px-3 py-1 font-heading text-sm font-bold text-foreground">
+                <div className="flex flex-col items-center justify-center rounded-lg border border-border bg-background p-4">
+                  <span className="rounded-md border border-primary/50 bg-primary/10 px-3 py-1 font-heading text-sm font-bold text-foreground">
                     [Participant Name]
                   </span>
-                  <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-xs">
                     <span className="rounded border border-border px-2 py-0.5 font-medium text-foreground">
                       Outfit
                     </span>
@@ -410,7 +407,7 @@ export default function HomePage() {
                       36px
                     </span>
                     <span className="inline-flex items-center gap-1 rounded border border-border px-2 py-0.5 font-mono text-foreground">
-                      <span className="size-2.5 rounded-xs bg-foreground" />
+                      <span className="size-2.5 rounded-sm bg-foreground" />
                       #1E293B
                     </span>
                   </div>
@@ -428,14 +425,14 @@ export default function HomePage() {
             </div>
 
             {/* 4. Live WYSIWYG Preview */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
               <div className="border-b border-border bg-muted/35 p-5">
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-4">
-                  <div className="flex-1 rounded-md border border-amber-300/60 bg-[#fdfbf6] p-3 text-center text-slate-900 dark:border-amber-500/30 dark:bg-[#19221e] dark:text-slate-100">
-                    <p className="text-[9px] font-semibold tracking-widest uppercase">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background p-4">
+                  <div className="flex-1 rounded-md border border-border bg-background p-3 text-center text-foreground">
+                    <p className="text-xs font-semibold tracking-widest uppercase">
                       Certificate
                     </p>
-                    <p className="mt-1.5 rounded-xs border border-primary bg-primary/10 px-1.5 py-0.5 text-xs font-bold">
+                    <p className="mt-1.5 rounded-sm border border-primary bg-primary/10 px-1.5 py-0.5 text-xs font-bold">
                       Fiona Ngassa
                     </p>
                   </div>
@@ -443,7 +440,7 @@ export default function HomePage() {
                     <span className="font-mono text-xs font-bold text-primary">
                       62%
                     </span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       From top
                     </span>
                   </div>
@@ -461,9 +458,9 @@ export default function HomePage() {
             </div>
 
             {/* 5. Batch ZIP Export */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
               <div className="border-b border-border bg-muted/35 p-5">
-                <div className="rounded-xl border border-border bg-background p-4">
+                <div className="rounded-lg border border-border bg-background p-4">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-foreground">
                       Exporting 248 PDFs
@@ -473,7 +470,7 @@ export default function HomePage() {
                   <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-muted">
                     <div className="h-full w-[87%] rounded-full bg-primary" />
                   </div>
-                  <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
+                  <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                     <span>Streaming direct to disk</span>
                     <span className="rounded bg-primary/10 px-2 py-0.5 font-medium text-primary">
                       ZIP Ready
@@ -493,18 +490,18 @@ export default function HomePage() {
             </div>
 
             {/* 6. Generation History */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
               <div className="border-b border-border bg-muted/35 p-5">
-                <div className="space-y-2 rounded-xl border border-border bg-background p-3.5 text-xs">
+                <div className="space-y-2 rounded-lg border border-border bg-background p-3.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium text-foreground">
                       DevCon Cohort 2026
                     </span>
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                    <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
                       Complete
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>248 certificates</span>
                     <span className="font-mono">42.1 MB</span>
                   </div>
@@ -512,7 +509,7 @@ export default function HomePage() {
                     <span className="font-medium text-foreground">
                       AI Workshop Batch
                     </span>
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                    <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
                       Complete
                     </span>
                   </div>
@@ -535,11 +532,11 @@ export default function HomePage() {
       {/* Who Veni Is For */}
       <section
         id="who-its-for"
-        className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+        className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Built for teams issuing at scale
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -553,7 +550,7 @@ export default function HomePage() {
               return (
                 <div
                   key={audience.title}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs"
+                  className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                     <Image
@@ -584,11 +581,11 @@ export default function HomePage() {
       {/* Transparent Pricing */}
       <section
         id="pricing"
-        className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+        className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-5xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Simple, transparent pricing
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -602,14 +599,14 @@ export default function HomePage() {
               <div
                 key={plan.name}
                 className={cn(
-                  "relative flex h-full min-w-0 flex-col justify-between rounded-2xl border bg-card p-6 shadow-xs sm:p-7",
+                  "relative flex h-full min-w-0 flex-col justify-between rounded-lg border bg-card p-6 shadow-xs",
                   plan.highlighted
                     ? "border-primary ring-1 ring-primary shadow-md"
                     : "border-border",
                 )}
               >
                 {plan.highlighted && (
-                  <div className="absolute -top-3.5 right-6 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                  <div className="absolute -top-3.5 right-6 inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-sm">
                     Popular
                   </div>
                 )}
@@ -623,7 +620,7 @@ export default function HomePage() {
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                    <span className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                    <span className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
                       {plan.price}
                     </span>
                     <span className="text-sm font-medium text-muted-foreground">
@@ -646,10 +643,7 @@ export default function HomePage() {
 
                 <div className="mt-8 pt-2">
                   <Button
-                    className={cn(
-                      "h-10 w-full rounded-lg px-4 text-sm font-medium tracking-normal normal-case whitespace-normal text-center",
-                      plan.highlighted && "text-white",
-                    )}
+                    className="w-full whitespace-normal text-center"
                     variant={plan.highlighted ? "default" : "outline"}
                     nativeButton={false}
                     render={<Link href={plan.ctaHref} />}
@@ -663,11 +657,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ & Final CTA */}
-      <section id="faq" className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      {/* FAQ */}
+      <section id="faq" className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Frequently Asked Questions
             </h2>
             <p className="mt-3 text-base text-muted-foreground">
@@ -677,33 +671,6 @@ export default function HomePage() {
 
           <div className="mt-10">
             <FaqAccordion items={FAQS} />
-          </div>
-
-          <div className="relative mt-16 overflow-hidden rounded-2xl border border-primary/25 bg-foreground px-6 py-12 text-center text-background shadow-lg dark:bg-card dark:text-foreground sm:px-12 sm:py-14">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_50%_0%,color-mix(in_oklch,var(--primary)_22%,transparent),transparent)]"
-            />
-            <div className="relative mx-auto max-w-xl">
-              <h3 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
-                Spend less time managing certificates.
-              </h3>
-              <p className="mt-2 font-heading text-xl font-semibold text-background/85 dark:text-foreground/85 sm:text-2xl">
-                Focus more on your events.
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-background/70 dark:text-muted-foreground">
-                Start with our Free Pilot batch in seconds-no credit card or
-                complex setup required.
-              </p>
-              <Button
-                size="lg"
-                className="mt-7 h-11 rounded-lg px-7 text-sm font-medium tracking-normal normal-case text-white shadow-sm"
-                nativeButton={false}
-                render={<Link href="/generate" />}
-              >
-                Get Started Free
-              </Button>
-            </div>
           </div>
         </div>
       </section>
