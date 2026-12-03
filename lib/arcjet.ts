@@ -1,11 +1,13 @@
-import arcjet, { shield, detectBot, tokenBucket } from "@arcjet/next";
+import arcjet, { detectBot, shield, tokenBucket } from "@arcjet/next";
 
 export const aj = arcjet({
   key: process.env.ARCJET_KEY!,
   rules: [
-    shield({ mode: "LIVE" }),
+    shield({
+      mode: process.env.NODE_ENV === "production" ? "LIVE" : "DRY_RUN",
+    }),
     detectBot({
-      mode: "LIVE",
+      mode: process.env.NODE_ENV === "production" ? "LIVE" : "DRY_RUN",
       allow: ["CATEGORY:SEARCH_ENGINE"],
     }),
   ],
