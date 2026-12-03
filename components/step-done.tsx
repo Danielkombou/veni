@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 interface StepDoneProps {
   step: number;
@@ -11,6 +10,7 @@ interface StepDoneProps {
   onDownloadSingle: () => void;
   onReset: () => void;
   isDownloading?: boolean;
+  isFreeTier?: boolean;
 }
 
 export function StepDone({
@@ -21,63 +21,83 @@ export function StepDone({
   onDownloadSingle,
   onReset,
   isDownloading,
+  isFreeTier = false,
 }: StepDoneProps) {
   if (step !== 5) return null;
 
   const firstPdfName = generatedPdfs[0]?.name || "Certificate.pdf";
 
   return (
-    <div
-      className={cn(
-        "rounded-lg border p-6 lg:p-8 text-center flex flex-col items-center gap-6",
-        step === 5
-          ? "border-primary/50 bg-card shadow-xl"
-          : "border-border bg-muted",
-      )}
-    >
-      <div className="flex flex-col items-center gap-2">
-        <svg
-          className="text-primary text-5xl"
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-          <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
-        <h2 className="font-heading text-2xl font-bold">Done!</h2>
+    <section className="rounded-xl border p-6 lg:p-8 text-center flex flex-col items-center gap-6 border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20">
+      <div className="flex flex-col items-center gap-3">
+        <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+        <h2 className="font-heading text-2xl font-bold tracking-tight">
+          Batch complete
+        </h2>
         <p className="text-muted-foreground">
-          {recipientCount} certificates successfully generated as standalone
-          PDFs and zipped.
+          {isFreeTier
+            ? `${recipientCount} certificate${recipientCount === 1 ? "" : "s"} generated for preview. Downloads are available on paid plans.`
+            : `${recipientCount} certificate${recipientCount === 1 ? "" : "s"} successfully generated and zipped.`}
         </p>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
-        <Button
-          onClick={onDownloadZip}
-          disabled={isDownloading}
-          className="w-full sm:flex-1 py-4 px-6"
-          size="lg"
-        >
-          {isDownloading ? "Creating ZIP..." : "Download ZIP Archive"}
-        </Button>
-        <Button
-          variant="outline"
-          onClick={onDownloadSingle}
-          disabled={isDownloading}
-          className="w-full sm:flex-1 py-4 px-6"
-          size="lg"
-        >
-          Download Sample PDF ({firstPdfName})
-        </Button>
-      </div>
+      {isFreeTier ? (
+        <div className="flex w-full flex-col items-center gap-3">
+          <p className="text-sm text-muted-foreground">
+            Free plan includes preview only. Upgrade to download your
+            certificates.
+          </p>
+          <div className="flex w-full flex-col justify-center gap-4 sm:flex-row">
+            <Button disabled className="w-full py-4 px-6 sm:flex-1" size="lg">
+              Download ZIP Archive
+            </Button>
+            <Button
+              variant="outline"
+              disabled
+              className="h-auto w-full whitespace-normal py-4 px-6 text-center sm:flex-1"
+              size="lg"
+            >
+              Download Sample PDF ({firstPdfName})
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
+          <Button
+            onClick={onDownloadZip}
+            disabled={isDownloading}
+            className="w-full sm:flex-1 py-4 px-6"
+            size="lg"
+          >
+            {isDownloading ? "Creating ZIP…" : "Download ZIP Archive"}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={onDownloadSingle}
+            disabled={isDownloading}
+            className="h-auto w-full whitespace-normal py-4 px-6 text-center sm:flex-1"
+            size="lg"
+          >
+            Download Sample PDF ({firstPdfName})
+          </Button>
+        </div>
+      )}
 
       <Button
         variant="ghost"
@@ -87,6 +107,6 @@ export function StepDone({
       >
         Generate Another Batch
       </Button>
-    </div>
+    </section>
   );
 }

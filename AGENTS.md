@@ -17,7 +17,7 @@ upload a certificate template, upload a list of recipient names, position the na
 page, preview it, then generate and download hundreds of personalised certificates as a
 ZIP.
 
-The product was called CertiGen until the rebrand. This app is Veni.
+This app is Veni.
 
 ## The one rule that matters
 
@@ -39,14 +39,11 @@ Parity means all of this matches:
    sample PDF download).
 5. The look and feel, including dark mode.
 
-Branding and the design system are the two deliberate exceptions. Where the React app says
-CertiGen, this app says Veni, and the purple theme is replaced by the Veni theme below.
-Nothing else may differ.
+Branding and the design system are the two deliberate exceptions. This app uses Veni branding, and the purple theme is replaced by the Veni theme below. Nothing else may differ.
 
 ## Branding
 
-The name is **Veni**. Capital V, lowercase eni. Never CertiGen, never certigen, never
-certi-gen in anything user facing.
+The name is **Veni**. Capital V, lowercase eni. Never use the old product name in anything user facing.
 
 The React app still carries the old name in 12 places, so when porting, change the name
 as you go rather than copying it across:
@@ -55,7 +52,7 @@ as you go rather than copying it across:
 - `index.html` title, description, `og:site_name`, `og:title`, `twitter:title`
 - `src/components/Header.tsx`, the logo wordmark
 - `src/components/Footer.tsx`, the copyright line
-- `src/App.css`, the `.certigen-app` root class, and its use in `App.tsx`
+- `src/App.css`, the app root class, and its use in `App.tsx`
 
 In this repo the equivalent surfaces are `app/layout.tsx` for metadata (title, description,
 Open Graph, Twitter) and the `Header` and `Footer` components. There is no `index.html`,
@@ -274,7 +271,7 @@ element warnings that predate this work, and `pnpm test` passes 81 tests over
 reachable only through the saved choice and the operating system. Route shape and the app
 shell are feature 3, and that is where the control gets its home. `app/page.tsx` is still the
 starter page and hardcodes `bg-zinc-50`, `bg-white`, `bg-black` and `text-black`, so it
-cannot show the theme. The CertiGen source has not been ported yet, and the rebrand has not
+cannot show the theme. The reference React source has not been ported yet, and the rebrand has not
 been applied to any ported code since nothing is ported.
 
 ## Conventions
@@ -288,12 +285,19 @@ been applied to any ported code since nothing is ported.
 - `vitest.setup.ts` stubs `window.matchMedia`. jsdom implements none of it, so any test that
   renders the theme provider, directly or through `app/layout.tsx`, throws without the stub.
   Removing it fails 10 tests today. Keep the stub before debugging such a failure.
+- When adding variables to `.env`, append or update only the relevant keys; never delete or overwrite unrelated existing variables.
 
 ## Per-file commits
 
 Commit **per file changed** — one file = one commit, immediately after the edit. Never batch
 multiple files into a single commit. Message should describe the change to that file. If the same
 file is edited multiple times during a session, each edit gets its own commit.
+
+## Pull requests
+
+Every feature, fix, or update — even the smallest — ships as a GitHub pull request.
+Never land meaningful work as a direct push to main. Keep the existing per-file commit
+rule unchanged.
 
 ## Agent skills
 

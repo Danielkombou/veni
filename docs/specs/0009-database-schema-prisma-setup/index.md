@@ -200,7 +200,7 @@ Payment: PENDING → SUCCEEDED | FAILED | REFUNDED
 | Create organization | slug | generated from name + nanoid suffix |
 | Create subscription | currentPeriodEnd | now() + 1 month or 1 year per plan |
 | Increment certificate usage | certificatesUsed | Organization.certificatesUsed + batch.totalRecipients |
-| Check Free Pilot quota | canGenerate | Organization.plan == FREE_PILOT && certificatesUsed < 1 |
+| Check Free Pilot quota | canGenerate | Organization.plan == FREE_PILOT && certificatesUsed < FREE_PILOT_CERTIFICATE_LIMIT (1, `lib/plans.ts`) |
 | RLS filter | orgId | Better Auth session → organizationId claim |
 | Payment amount | amount (minor units) | Plan price config (env var) |
 | Audit action | action string | hardcoded per mutation (e.g. "subscription.created") |
@@ -221,7 +221,7 @@ Payment: PENDING → SUCCEEDED | FAILED | REFUNDED
 - Platform Admin (not in org) has global access via separate mechanism
 - RLS policies: every org-scoped table has policy `USING (organization_id = current_setting('app.current_org_id')::uuid)`
 - Application sets `app.current_org_id` via Prisma middleware on each request
-- Free Pilot: organization.plan = FREE_PILOT, certificatesUsed < 1, no batch, no download
+- Free Pilot: organization.plan = FREE_PILOT, certificatesUsed < FREE_PILOT_CERTIFICATE_LIMIT (1, `lib/plans.ts`), no batch, no download
 - Paid plans: organization.plan in (MONTHLY, YEARLY), subscriptionStatus = ACTIVE, batch generation allowed
 
 **Configuration required**:

@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 
 import { StepDone } from "@/components/step-done";
@@ -17,27 +18,41 @@ import {
   type Recipient,
 } from "@/lib/namesUtils";
 import {
-  downloadSinglePDF,
-  downloadZipFallback,
-  streamZipToDisk,
-  supportsStreamingZip,
-} from "@/lib/zipUtils";
-import {
   estimateGenerationMemory,
+  type GeneratedPdf,
+  type GenerateParams,
   generateAllPdfs,
   MEMORY_ALERT_MESSAGE,
   OOM_WARNING_THRESHOLD,
-  type GenerateParams,
-  type GeneratedPdf,
 } from "@/lib/pdfGenerate";
+import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
 import {
   getImageTemplate,
   isPdfFile,
   type TemplateImage,
 } from "@/lib/templateUtils";
+import { cn } from "@/lib/utils";
+import {
+  downloadSinglePDF,
+  downloadZipFallback,
+  streamZipToDisk,
+  supportsStreamingZip,
+} from "@/lib/zipUtils";
 
 const LOAD_FAILED_MESSAGE =
   "Sorry, this template could not be loaded. Please try a different file.";
+
+const FLOW_STEPS = [
+  { number: 1, label: "Template" },
+  { number: 2, label: "Names" },
+  { number: 3, label: "Position" },
+  { number: 4, label: "Preview" },
+  { number: 5, label: "Download" },
+] as const;
+
+// Shared with server enforcement in lib/plans.ts so the UI cap cannot drift.
+const FREE_TIER_CERT_LIMIT = FREE_PILOT_CERTIFICATE_LIMIT;
+const IS_FREE_TIER = true;
 
 interface TemplateSize {
   width: number;
@@ -155,9 +170,14 @@ export default function GeneratePage() {
   const handleGenerate = useCallback(async () => {
     if (recipients.length === 0) return;
 
+    const effectiveRecipients =
+      IS_FREE_TIER && recipients.length > FREE_TIER_CERT_LIMIT
+        ? recipients.slice(0, FREE_TIER_CERT_LIMIT)
+        : recipients;
+
     const estimatedBytes = estimateGenerationMemory(
       templateDataUrl,
-      recipients.length,
+      effectiveRecipients.length,
     );
     if (estimatedBytes > OOM_WARNING_THRESHOLD) {
       const confirmGenerate = window.confirm(
@@ -173,7 +193,7 @@ export default function GeneratePage() {
 
     try {
       const params: GenerateParams = {
-        recipients,
+        recipients: effectiveRecipients,
         nameColumn,
         nameFormatOpts,
         templateDataUrl,
@@ -222,6 +242,7 @@ export default function GeneratePage() {
   }, []);
 
   const handleDownloadZip = useCallback(async () => {
+    if (IS_FREE_TIER) return;
     if (generatedPdfs.length === 0) return;
     setIsDownloading(true);
     try {
@@ -243,6 +264,7 @@ export default function GeneratePage() {
   }, [generatedPdfs]);
 
   const handleDownloadSingle = useCallback(async () => {
+    if (IS_FREE_TIER) return;
     if (generatedPdfs.length === 0) return;
     setIsDownloading(true);
     try {
@@ -277,6 +299,107 @@ export default function GeneratePage() {
       {/* This route's one h1. The visible headings are the five step cards, so a
           hidden page title keeps the heading order from skipping a level. */}
       <h1 className="sr-only">Generate certificates</h1>
+
+      <ol
+        aria-label="Progress"
+        className="flex flex-wrap items-center gap-x-2 gap-y-2 rounded-xl border border-border bg-card px-4 py-3 shadow-sm"
+      >
+        {FLOW_STEPS.map((item, index) => {
+          const state =
+            item.number < step
+              ? "done"
+              : item.number === step
+                ? "current"
+                : "todo";
+          return (
+            <li key={item.number} className="flex items-center gap-2">
+              {index > 0 && (
+                <span aria-hidden className="mr-1 h-px w-4 bg-border" />
+              )}
+              <span
+                className={cn(
+                  "inline-flex size-6 items-center justify-center rounded-full border font-mono text-[11px] font-bold",
+                  state === "current" &&
+                    "border-primary bg-primary text-primary-foreground",
+                  state === "done" &&
+                    "border-primary/30 bg-primary/10 text-primary",
+                  state === "todo" &&
+                    "border-border bg-muted text-muted-foreground",
+                )}
+              >
+                {state === "done" ? (
+                  <Check className="size-3.5" aria-hidden />
+                ) : (
+                  item.number
+                )}
+              </span>
+              <span
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-widest",
+                  state === "current"
+                    ? "text-foreground"
+                    : "text-muted-foreground",
+                )}
+              >
+                {item.label}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+            Certificate generator
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Five steps, start to ZIP. Everything stays in your browser.
+          </p>
+        </div>
+
+        <ol
+          aria-label="Progress"
+          className="flex flex-wrap items-center gap-y-3"
+        >
+          {FLOW_STEPS.map((item) => {
+            const done = item.number < step;
+            const current = item.number === step;
+
+            return (
+              <li key={item.number} className="flex items-center">
+                <span
+                  className={cn(
+                    "inline-flex size-6 items-center justify-center rounded-full border font-mono text-[11px] font-bold transition-colors",
+                    current
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : done
+                        ? "border-primary/30 bg-primary/10 text-primary"
+                        : "border-border bg-background text-muted-foreground",
+                  )}
+                >
+                  {done ? (
+                    <Check className="size-3.5" aria-hidden />
+                  ) : (
+                    item.number
+                  )}
+                </span>
+                <span
+                  className={cn(
+                    "ml-2 text-xs font-semibold uppercase tracking-widest transition-colors",
+                    current ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {item.label}
+                </span>
+                {item.number < FLOW_STEPS.length && (
+                  <span aria-hidden className="mx-3 h-px w-6 bg-border" />
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
 
       <StepTemplate
         step={step}
@@ -329,16 +452,19 @@ export default function GeneratePage() {
         generationProgress={generationProgress}
         onGenerate={handleGenerate}
         onCancel={handleCancel}
+        isFreeTier={IS_FREE_TIER}
+        freeTierLimit={FREE_TIER_CERT_LIMIT}
       />
 
       <StepDone
         step={step}
-        recipientCount={recipients.length}
+        recipientCount={generatedPdfs.length}
         generatedPdfs={generatedPdfs}
         onDownloadZip={handleDownloadZip}
         onDownloadSingle={handleDownloadSingle}
         onReset={handleReset}
         isDownloading={isDownloading}
+        isFreeTier={IS_FREE_TIER}
       />
     </section>
   );

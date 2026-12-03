@@ -174,6 +174,11 @@ Veni is engineered with automated verification ensuring 100% behavioral parity w
 
 ---
 
+## Community
+
+Bug reports and ideas are welcome as [GitHub issues](https://github.com/Danielkombou/veni/issues).
+Conversation can continue in [GitHub Discussions](https://github.com/Danielkombou/veni/discussions) once that feature is turned on for this repository.
+
 ## License
 
-Private repository. All rights reserved &copy; Veni.
+All rights reserved © Veni.

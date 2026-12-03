@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -35,7 +33,9 @@ services:
       - "8288:8288"
     environment:
       - INNGEST_DEV=1
-    command: "inngest-cli dev -u http://host.docker.internal:3000/api/inngest"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: "inngest dev -u http://host.docker.internal:3000/api/inngest"
 
 volumes:
   postgres_data:

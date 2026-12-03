@@ -90,21 +90,17 @@ describe("StepPreview component (AC-1, AC-9)", () => {
     expect(defaultProps.setFontFamily).toHaveBeenCalledWith("courier");
   });
 
-  it("shows recipient count with strong styling (AC-1)", () => {
+  it("shows recipient count (AC-1)", () => {
     render(<StepPreview {...defaultProps} step={4} />);
 
-    // Text is split: "Total Names Ready: " + <strong>3</strong>
-    expect(screen.getByText(/total names ready:/i)).toBeInTheDocument();
-    expect(screen.getByText("3")).toBeInTheDocument();
-    const strong = screen.getByText("3").closest("strong");
-    expect(strong).toHaveClass("text-primary");
+    expect(screen.getByText(/3 names ready/i)).toBeInTheDocument();
   });
 
   it("shows Generate button with correct label (AC-3)", () => {
     render(<StepPreview {...defaultProps} step={4} />);
 
     const generateBtn = screen.getByRole("button", {
-      name: /generate all 3 certificates/i,
+      name: /generate 3 certificates/i,
     });
     expect(generateBtn).toBeInTheDocument();
     expect(generateBtn).not.toBeDisabled();
@@ -114,7 +110,7 @@ describe("StepPreview component (AC-1, AC-9)", () => {
     render(<StepPreview {...defaultProps} step={4} />);
 
     fireEvent.click(
-      screen.getByRole("button", { name: /generate all 3 certificates/i }),
+      screen.getByRole("button", { name: /generate 3 certificates/i }),
     );
     expect(defaultProps.onGenerate).toHaveBeenCalledTimes(1);
   });
@@ -123,7 +119,7 @@ describe("StepPreview component (AC-1, AC-9)", () => {
     render(<StepPreview {...defaultProps} step={4} recipients={[]} />);
 
     const generateBtn = screen.getByRole("button", {
-      name: /generate all 0 certificates/i,
+      name: /generate 0 certificates/i,
     });
     expect(generateBtn).toBeDisabled();
   });

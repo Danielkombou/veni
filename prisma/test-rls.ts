@@ -1,3 +1,4 @@
+import { canGenerateCertificates } from "@/lib/plans";
 import { prisma, withRlsContext } from "@/lib/prisma";
 
 async function testRls() {
@@ -76,10 +77,24 @@ async function testRls() {
   await withRlsContext(orgId, userId, async (tx) => {
     const org = await tx.organization.findUnique({ where: { id: orgId } });
     if (!org) throw new Error("Org not found");
-    const canGenerate = org.plan === "FREE_PILOT" && org.certificatesUsed < 1;
-    console.log(`   Free Pilot can generate: ${canGenerate}`);
-    if (!canGenerate)
+    if (org.plan !== "FREE_PILOT") {
+      throw new Error("Expected Free Pilot plan");
+    }
+    const canGenerateOne = canGenerateCertificates(
+      org.plan,
+      org.certificatesUsed,
+      1,
+    );
+    const canGenerateTwo = canGenerateCertificates(
+      org.plan,
+      org.certificatesUsed,
+      2,
+    );
+    console.log(`   Free Pilot can generate 1: ${canGenerateOne}`);
+    if (!canGenerateOne)
       throw new Error("Free Pilot should be able to generate 1 cert");
+    if (canGenerateTwo)
+      throw new Error("Free Pilot should not generate more than 1 cert");
   });
 
   console.log("8. Testing subscription state machine...");

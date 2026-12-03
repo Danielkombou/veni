@@ -228,8 +228,8 @@ Fapshi provider adapter isolating API calls, payment link creation, webhook veri
 
 ### 22. Entitlement engine and plan enforcement · planned · needs a decision
 
-Central entitlement model resolving feature access and quotas from subscription state. Free Pilot: one trial batch max 3 certificates. Monthly/Yearly: paid entitlements. Server-side enforcement on generation actions.
-**Done when:** Entitlement checks gate certificate generation, Free Pilot enforces 3 cert limit, paid plans enforce their quotas, UI reflects current entitlement and remaining quota.
+Central entitlement model resolving feature access and quotas from subscription state. Free Pilot: one trial certificate (`FREE_PILOT_CERTIFICATE_LIMIT` in `lib/plans.ts`). Monthly/Yearly: paid entitlements. Server-side enforcement on generation actions. Free Pilot still cannot download.
+**Done when:** Entitlement checks gate certificate generation, Free Pilot enforces the 1 certificate limit, paid plans enforce their quotas, UI reflects current entitlement and remaining quota.
 - [ ] Design it (spec): `/solution-architect entitlement engine and plan enforcement`
 
 ## Pilot Certificate
@@ -259,6 +259,19 @@ Dashboard shows past batches with status, recipient count, generated date, downl
 Instrument the validation funnel: landing visits, sign ups, verifications, onboarding completions, org creations, plan selections, payment starts, payment successes, first batch generation, repeat batches, feature requests.
 **Done when:** Events fire at each funnel stage, dashboard shows conversion rates, Free-to-Paid conversion tracked, Yearly vs Monthly split visible, repeat usage measurable, data exportable for analysis.
 - [ ] Design it (spec): `/solution-architect usage analytics and funnel tracking`
+
+### 27. Modern UI pages and UX polish · planned · needs a decision
+
+Modernize the existing landing page and generator flow pages so they look current, feel easy to use, and avoid generic AI generated design. Covers the landing page, the five generator steps, shared shell, and the style guide page.
+**Done when:** Landing page renders a modern hero, workflow, pricing, FAQ with no raw colors; generator steps use consistent modern cards, spacing, and feedback states; all pages pass keyboard and screen reader checks; style guide documents the modern component variants; no AI slop visuals anywhere.
+- [ ] Design it (spec): `/solution-architect modern ui pages and ux polish`
+- [ ] Build it: `/feature-build modern ui pages and ux polish`
+   - [ ] Modern landing page hero, workflow, pricing, FAQ
+   - [ ] Modern generator step cards and feedback states
+   - [ ] Responsive mobile, tablet, desktop layouts
+   - [ ] Keyboard and screen reader checks
+- [ ] Verify it: `/verify-release modern ui pages and ux polish`
+- [ ] Test it: `/test-engineer modern ui pages and ux polish`
 
 ## Deferred
 
