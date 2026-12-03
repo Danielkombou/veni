@@ -184,14 +184,14 @@ function StepTemplateBody({
       </p>
 
       {templateDataUrl && (
-        <div className="w-full max-w-md self-center">
-          <div className="relative overflow-hidden rounded-lg border border-border bg-background shadow-sm">
+        <div className="w-full">
+          <div className="overflow-hidden rounded-lg border border-border bg-background shadow-sm">
             <img
               src={templateDataUrl}
               alt={`Preview of the template ${templateFile?.name ?? ""}`.trim()}
               width={templateDims?.width}
               height={templateDims?.height}
-              className="max-h-64 w-auto max-w-full block object-contain"
+              className="block h-auto max-h-[70vh] w-full object-contain"
             />
           </div>
           <p className="mt-2 text-center text-xs text-muted-foreground">
