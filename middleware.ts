@@ -1,6 +1,6 @@
-import { aj } from "@/lib/arcjet";
-import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
+import { aj } from "@/lib/arcjet";
 
 export async function middleware(request: NextRequest) {
   const decision = await aj.protect(request);
@@ -41,5 +41,7 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api/inngest|_next/static|_next/image|favicon.ico).*)"],
+  matcher: [
+    "/((?!api/inngest|api/webhooks|_next/static|_next/image|favicon.ico).*)",
+  ],
 };

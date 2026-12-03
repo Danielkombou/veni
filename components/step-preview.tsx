@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { formatCertificateName } from "@/lib/nameFormat";
+import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 interface StepPreviewProps {
@@ -22,6 +23,8 @@ interface StepPreviewProps {
   generationProgress: number;
   onGenerate: () => void;
   onCancel?: () => void;
+  isFreeTier?: boolean;
+  freeTierLimit?: number;
 }
 
 const FONT_OPTIONS = [
@@ -51,6 +54,8 @@ export function StepPreview({
   generationProgress,
   onGenerate,
   onCancel,
+  isFreeTier = false,
+  freeTierLimit = FREE_PILOT_CERTIFICATE_LIMIT,
 }: StepPreviewProps) {
   if (step < 4) return null;
 
@@ -75,6 +80,11 @@ export function StepPreview({
     const descent = metrics.fontBoundingBoxDescent || previewFontSize * 0.2;
     baselineOffset = (previewFontSize + ascent - descent) / 2;
   }
+
+  const effectiveCount = isFreeTier
+    ? Math.min(recipients.length, freeTierLimit)
+    : recipients.length;
+  const isOverFreeLimit = isFreeTier && recipients.length > freeTierLimit;
 
   const active = step === 4;
 
@@ -131,10 +141,23 @@ export function StepPreview({
                 Ready to generate
               </p>
               <p className="text-sm text-muted-foreground">
-                {recipients.length} certificate
-                {recipients.length === 1 ? "" : "s"}
+                {effectiveCount} certificate
+                {effectiveCount === 1 ? "" : "s"}
                 will be generated at the page size your template implies.
+                {isOverFreeLimit && (
+                  <span>
+                    {" "}
+                    (free plan generates up to {freeTierLimit})
+                  </span>
+                )}
               </p>
+              {isFreeTier && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Free plan: you can generate up to {freeTierLimit} certificate
+                  {freeTierLimit === 1 ? "" : "s"} for preview. Downloads are
+                  available on paid plans.
+                </p>
+              )}
             </div>
           </aside>
 
@@ -224,14 +247,15 @@ export function StepPreview({
             >
               {isGenerating
                 ? "Generating Certificates…"
-                : `Generate All ${recipients.length} Certificates`}
+                : `Generate ${effectiveCount} Certificate${effectiveCount === 1 ? "" : "s"}`}
             </Button>
           </div>
         </div>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-medium text-muted-foreground">
           <span className="min-w-0">
-            Successfully generated {recipients.length} certificates
+            Successfully generated {effectiveCount} certificate
+            {effectiveCount === 1 ? "" : "s"}
           </span>
           <Button variant="outline" size="xs" onClick={onCancel ?? (() => {})}>
             Edit

@@ -10,6 +10,7 @@ interface StepDoneProps {
   onDownloadSingle: () => void;
   onReset: () => void;
   isDownloading?: boolean;
+  isFreeTier?: boolean;
 }
 
 export function StepDone({
@@ -20,6 +21,7 @@ export function StepDone({
   onDownloadSingle,
   onReset,
   isDownloading,
+  isFreeTier = false,
 }: StepDoneProps) {
   if (step !== 5) return null;
 
@@ -49,30 +51,53 @@ export function StepDone({
           Batch complete
         </h2>
         <p className="text-muted-foreground">
-          {recipientCount} certificate{recipientCount === 1 ? "" : "s"}
-          successfully generated and zipped.
+          {isFreeTier
+            ? `${recipientCount} certificate${recipientCount === 1 ? "" : "s"} generated for preview. Downloads are available on paid plans.`
+            : `${recipientCount} certificate${recipientCount === 1 ? "" : "s"} successfully generated and zipped.`}
         </p>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
-        <Button
-          onClick={onDownloadZip}
-          disabled={isDownloading}
-          className="w-full sm:flex-1 py-4 px-6"
-          size="lg"
-        >
-          {isDownloading ? "Creating ZIP…" : "Download ZIP Archive"}
-        </Button>
-        <Button
-          variant="outline"
-          onClick={onDownloadSingle}
-          disabled={isDownloading}
-          className="h-auto w-full whitespace-normal py-4 px-6 text-center sm:flex-1"
-          size="lg"
-        >
-          Download Sample PDF ({firstPdfName})
-        </Button>
-      </div>
+      {isFreeTier ? (
+        <div className="flex w-full flex-col items-center gap-3">
+          <p className="text-sm text-muted-foreground">
+            Free plan includes preview only. Upgrade to download your
+            certificates.
+          </p>
+          <div className="flex w-full flex-col justify-center gap-4 sm:flex-row">
+            <Button disabled className="w-full py-4 px-6 sm:flex-1" size="lg">
+              Download ZIP Archive
+            </Button>
+            <Button
+              variant="outline"
+              disabled
+              className="h-auto w-full whitespace-normal py-4 px-6 text-center sm:flex-1"
+              size="lg"
+            >
+              Download Sample PDF ({firstPdfName})
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
+          <Button
+            onClick={onDownloadZip}
+            disabled={isDownloading}
+            className="w-full sm:flex-1 py-4 px-6"
+            size="lg"
+          >
+            {isDownloading ? "Creating ZIP…" : "Download ZIP Archive"}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={onDownloadSingle}
+            disabled={isDownloading}
+            className="h-auto w-full whitespace-normal py-4 px-6 text-center sm:flex-1"
+            size="lg"
+          >
+            Download Sample PDF ({firstPdfName})
+          </Button>
+        </div>
+      )}
 
       <Button
         variant="ghost"

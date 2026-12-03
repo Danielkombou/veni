@@ -259,7 +259,8 @@ describe("step 1 progress and collapse (AC-6, AC-14, AC-15)", () => {
       screen.getByRole("heading", { name: "Certificate Preview & Generation" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /generate all 3 certificates/i }),
+      // The generate page is on the free tier, so the button shows the shared limit.
+      screen.getByRole("button", { name: /generate 1 certificate$/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole("radiogroup")).toBeInTheDocument();
 
