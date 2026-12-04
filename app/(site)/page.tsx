@@ -21,7 +21,11 @@ import Link from "next/link";
 import { FaqAccordion, type FaqItem } from "@/components/faq-accordion";
 import { Hero } from "@/components/hero";
 import { Button } from "@/components/ui/button";
-import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
+import {
+  FREE_PILOT_CERTIFICATE_LIMIT,
+  PAYG_EVENT_CERTIFICATE_LIMIT,
+} from "@/lib/plans";
+import { formatFcfa, getDisplayPriceXaf } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
@@ -138,7 +142,7 @@ const PRICING = [
     features: [
       "1 trial batch included",
       `${FREE_PILOT_CERTIFICATES} for preview`,
-      "PDF and streaming ZIP export",
+      "Preview only, downloads need a paid option",
       "No credit card required",
     ],
     ctaLabel: "Start Free",
@@ -151,12 +155,12 @@ const PRICING = [
     // four such events or 3,750 FCFA each, so regular organisers still save by
     // subscribing, while a one-off event costs a third of a month.
     name: "Pay-as-you-go",
-    price: "5,000 FCFA",
+    price: formatFcfa(getDisplayPriceXaf("PAY_AS_YOU_GO")),
     period: "/ event",
     description: "For one-off events. No monthly or yearly commitment.",
     features: [
       "Pay only for the events you run",
-      "Up to 250 certificates per event",
+      `Up to ${PAYG_EVENT_CERTIFICATE_LIMIT} certificates per event`,
       "Full certificate engine and ZIP download",
       "MTN MoMo, Orange Money & Card",
     ],
