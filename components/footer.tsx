@@ -49,17 +49,17 @@ export function Footer({ year }: { year: number }) {
             aria-label="Veni home"
           >
             <Image
-              src="/images/veni-logo-green.png"
+              src="/images/veni-logo-green.svg"
               alt=""
               width={223}
               height={172}
               className="block h-7 w-auto dark:hidden"
             />
             <Image
-              src="/images/veni-logo-white.png"
+              src="/images/veni-logo-white.svg"
               alt=""
-              width={116}
-              height={85}
+              width={223}
+              height={172}
               className="hidden h-7 w-auto dark:block"
             />
             <span className="font-heading text-xl font-bold tracking-tight text-foreground">
