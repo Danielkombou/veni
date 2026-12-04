@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const plan = body.plan;
   const organizationId = body.organizationId;
 
-  if (plan !== "MONTHLY" && plan !== "YEARLY") {
+  if (plan !== "MONTHLY" && plan !== "YEARLY" && plan !== "PAY_AS_YOU_GO") {
     return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
   }
 
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
 
   const amount = getChargePriceXaf(plan);
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-  const redirectUrl = `${appUrl}/onboarding/complete?organizationId=${encodeURIComponent(organizationId)}`;
+  const redirectUrl = `${appUrl}/onboarding/complete?organizationId=${encodeURIComponent(organizationId)}${plan === "PAY_AS_YOU_GO" ? "&plan=PAY_AS_YOU_GO" : ""}`;
 
   const externalId = `org_${organizationId}_${plan}_${Date.now()}`;
 
@@ -75,8 +75,33 @@ export async function POST(request: Request) {
       redirectUrl,
       externalId,
       userId: session.user.id,
-      message: `Veni ${plan.toLowerCase()} subscription`,
+      message:
+        plan === "PAY_AS_YOU_GO"
+          ? "Veni pay-as-you-go event"
+          : `Veni ${plan.toLowerCase()} subscription`,
     });
+
+    if (plan === "PAY_AS_YOU_GO") {
+      // A one-off payment: no subscription and no change to the organisation's
+      // plan. The Fapshi webhook adds the event credit once it succeeds.
+      await prisma.payment.create({
+        data: {
+          organizationId,
+          provider: "FAPSHI",
+          providerPaymentId: paymentLink.transId,
+          amount,
+          currency: "XAF",
+          status: "PENDING",
+          purpose: "ONE_TIME",
+          metadata: { plan, externalId },
+        },
+      });
+
+      return NextResponse.json({
+        paymentUrl: paymentLink.link,
+        transId: paymentLink.transId,
+      });
+    }
 
     const now = new Date();
     const periodEnd = new Date(now);
