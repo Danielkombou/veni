@@ -126,7 +126,7 @@ Organization: created → plan=FREE_PILOT/TRIALING → (payment) → ACTIVE
 **Configuration required**:
 - `NEXT_PUBLIC_APP_URL`: base URL for redirects
 - `FAPSHI_API_URL`, `FAPSHI_API_USER`, `FAPSHI_API_KEY`: Fapshi credentials
-- `MONTHLY_PRICE_XAF`, `YEARLY_PRICE_XAF`: plan prices in FCFA minor units
+- `MONTHLY_PRICE_XAF`, `YEARLY_PRICE_XAF`: plan prices in whole FCFA (XAF has no minor unit and Fapshi takes whole XAF). Defaults: 15000 monthly, 150000 yearly. `NEXT_PUBLIC_MONTHLY_PRICE_XAF` and `NEXT_PUBLIC_YEARLY_PRICE_XAF` override the price shown in the UI and must match. See `lib/pricing.ts`
 - `FAPSHI_WEBHOOK_SECRET`: webhook signature verification
 
 ## Critical test scenarios

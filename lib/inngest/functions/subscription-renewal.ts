@@ -1,4 +1,5 @@
 import { inngest } from "@/lib/inngest/client";
+import { getChargePriceXaf } from "@/lib/pricing";
 import { prisma } from "@/lib/prisma";
 
 export const subscriptionRenewalCron = inngest.createFunction(
@@ -27,10 +28,9 @@ export const subscriptionRenewalCron = inngest.createFunction(
       const paymentLink = await step.run(
         `create-renewal-link-${org.id}`,
         async () => {
-          const amount =
-            org.plan === "YEARLY"
-              ? parseInt(process.env.YEARLY_PRICE_XAF || "5000000", 10)
-              : parseInt(process.env.MONTHLY_PRICE_XAF || "500000", 10);
+          const amount = getChargePriceXaf(
+            org.plan === "YEARLY" ? "YEARLY" : "MONTHLY",
+          );
 
           return {
             url: `${process.env.FAPSHI_API_URL}/payment-link`,

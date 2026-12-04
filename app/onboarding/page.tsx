@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
+import { formatFcfa, getDisplayPriceXaf } from "@/lib/pricing";
 
 type Plan = "FREE_PILOT" | "MONTHLY" | "YEARLY";
 type OrgSize = "SIZE_1_10" | "SIZE_11_50" | "SIZE_51_200" | "SIZE_200_PLUS";
@@ -358,19 +359,19 @@ export default function OnboardingPage() {
                   value: "FREE_PILOT" as const,
                   title: "Free Pilot",
                   desc: `Preview up to ${FREE_PILOT_CERTIFICATE_LIMIT} certificate${FREE_PILOT_CERTIFICATE_LIMIT === 1 ? "" : "s"}. No downloads.`,
-                  price: "0 XAF",
+                  price: "0 FCFA",
                 },
                 {
                   value: "MONTHLY" as const,
                   title: "Monthly",
                   desc: "Generate and download certificates with a monthly plan.",
-                  price: `${process.env.NEXT_PUBLIC_MONTHLY_PRICE_XAF || "500000"} XAF`,
+                  price: `${formatFcfa(getDisplayPriceXaf("MONTHLY"))} / month`,
                 },
                 {
                   value: "YEARLY" as const,
                   title: "Yearly",
                   desc: "Generate and download certificates with a yearly plan.",
-                  price: `${process.env.NEXT_PUBLIC_YEARLY_PRICE_XAF || "5000000"} XAF`,
+                  price: `${formatFcfa(getDisplayPriceXaf("YEARLY"))} / year`,
                 },
               ].map((plan) => {
                 const selected = data.plan === plan.value;
