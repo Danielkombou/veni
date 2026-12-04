@@ -244,13 +244,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="relative mt-14">
-            {/* Horizontal connecting line on desktop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-11 right-16 left-16 hidden h-px bg-border lg:block"
-            />
-
+          <div className="mt-14">
             <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
               {STEPS.map((step) => {
                 const Icon = step.icon;
