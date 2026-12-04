@@ -93,7 +93,7 @@ export function Footer({ year }: { year: number }) {
         ))}
       </div>
 
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-4 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>&copy; {current} Veni. All rights reserved.</p>
         <div className="flex items-center gap-2">
           <span className="font-mono text-xs uppercase tracking-widest">
