@@ -21,6 +21,7 @@ import Link from "next/link";
 import { FaqAccordion, type FaqItem } from "@/components/faq-accordion";
 import { Hero } from "@/components/hero";
 import { Button } from "@/components/ui/button";
+import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
@@ -123,15 +124,20 @@ const AUDIENCES = [
   },
 ] as const;
 
+// Read from lib/plans so the pricing card cannot drift from server enforcement.
+const FREE_PILOT_CERTIFICATES = `${FREE_PILOT_CERTIFICATE_LIMIT} certificate${
+  FREE_PILOT_CERTIFICATE_LIMIT === 1 ? "" : "s"
+}`;
+
 const PRICING = [
   {
     name: "Free Pilot",
     price: "0 FCFA",
     period: "/ Free",
-    description: "One trial batch, up to 3 certificates.",
+    description: `One trial batch, ${FREE_PILOT_CERTIFICATES} for preview.`,
     features: [
       "1 trial batch included",
-      "Up to 3 certificates",
+      `${FREE_PILOT_CERTIFICATES} for preview`,
       "PDF and streaming ZIP export",
       "No credit card required",
     ],
