@@ -2,6 +2,11 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import HomePage from "@/app/(site)/page";
 import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
+import {
+  DEFAULT_MONTHLY_PRICE_XAF,
+  DEFAULT_YEARLY_PRICE_XAF,
+  formatFcfa,
+} from "@/lib/pricing";
 
 afterEach(cleanup);
 
@@ -60,5 +65,17 @@ describe("pricing section", () => {
         planCard(name).getByText(/FCFA$/).textContent?.replace(/[^\d]/g, ""),
       );
     expect(amount("Pay-as-you-go")).toBeLessThan(amount("Monthly Plan"));
+  });
+
+  // The landing cards and the billing defaults must say the same thing.
+  it("matches the billing defaults for Monthly and Yearly", () => {
+    render(<HomePage />);
+
+    expect(
+      planCard("Monthly Plan").getByText(formatFcfa(DEFAULT_MONTHLY_PRICE_XAF)),
+    ).toBeInTheDocument();
+    expect(
+      planCard("Yearly Plan").getByText(formatFcfa(DEFAULT_YEARLY_PRICE_XAF)),
+    ).toBeInTheDocument();
   });
 });
