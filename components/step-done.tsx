@@ -1,6 +1,8 @@
 "use client";
 
+import { m } from "motion/react";
 import Link from "next/link";
+import { STEP_MOTION } from "@/components/motion/step-motion";
 import { Button } from "@/components/ui/button";
 import { formatFcfa, getDisplayPriceXaf } from "@/lib/pricing";
 
@@ -30,7 +32,10 @@ export function StepDone({
   const firstPdfName = generatedPdfs[0]?.name || "Certificate.pdf";
 
   return (
-    <section className="flex flex-col items-center gap-6 rounded-lg border border-primary/50 bg-card p-6 text-center shadow-xl lg:p-8">
+    <m.section
+      {...STEP_MOTION}
+      className="flex flex-col items-center gap-6 rounded-lg border border-primary/50 bg-card p-6 text-center shadow-xl lg:p-8"
+    >
       <div className="flex flex-col items-center gap-3">
         <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground">
           <svg
@@ -113,6 +118,6 @@ export function StepDone({
       >
         Generate Another Batch
       </Button>
-    </section>
+    </m.section>
   );
 }
