@@ -146,6 +146,25 @@ const PRICING = [
     highlighted: false,
   },
   {
+    // 5,000 FCFA per event of up to 250 certificates (20 FCFA each at a full
+    // batch). A Monthly plan is 15,000 FCFA for 1,000 certificates, which is
+    // four such events or 3,750 FCFA each, so regular organisers still save by
+    // subscribing, while a one-off event costs a third of a month.
+    name: "Pay-as-you-go",
+    price: "5,000 FCFA",
+    period: "/ event",
+    description: "For one-off events. No monthly or yearly commitment.",
+    features: [
+      "Pay only for the events you run",
+      "Up to 250 certificates per event",
+      "Full certificate engine and ZIP download",
+      "MTN MoMo, Orange Money & Card",
+    ],
+    ctaLabel: "Pay Per Event",
+    ctaHref: "/sign-up?plan=pay-as-you-go",
+    highlighted: false,
+  },
+  {
     name: "Monthly Plan",
     price: "15,000 FCFA",
     period: "/ month",
@@ -589,18 +608,18 @@ export default function HomePage() {
         id="pricing"
         className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Simple, transparent pricing
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Start free with our pilot batch, then scale with local FCFA
-              pricing and Mobile Money support.
+              Start free with our pilot batch, pay per event, or subscribe as
+              you scale, with local FCFA pricing and Mobile Money support.
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3 lg:gap-8">
+          <div className="mt-14 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {PRICING.map((plan) => (
               <div
                 key={plan.name}
@@ -626,7 +645,7 @@ export default function HomePage() {
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-                    <span className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+                    <span className="font-serif text-3xl font-medium tracking-tight text-foreground">
                       {plan.price}
                     </span>
                     <span className="text-sm font-medium text-muted-foreground">
