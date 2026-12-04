@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { formatCertificateName } from "@/lib/nameFormat";
 import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
+import { formatFcfa, getDisplayPriceXaf } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 interface StepPreviewProps {
@@ -25,6 +27,13 @@ interface StepPreviewProps {
   onCancel?: () => void;
   isFreeTier?: boolean;
   freeTierLimit?: number;
+  /**
+   * Set when the run spends a pay-as-you-go event credit: the most certificates
+   * one event may hold. Not used on the free tier.
+   */
+  eventCreditLimit?: number;
+  /** Unspent event credits, shown next to the event notice. */
+  eventCredits?: number;
 }
 
 const FONT_OPTIONS = [
@@ -56,6 +65,8 @@ export function StepPreview({
   onCancel,
   isFreeTier = false,
   freeTierLimit = FREE_PILOT_CERTIFICATE_LIMIT,
+  eventCreditLimit,
+  eventCredits,
 }: StepPreviewProps) {
   if (step < 4) return null;
 
@@ -81,10 +92,14 @@ export function StepPreview({
     baselineOffset = (previewFontSize + ascent - descent) / 2;
   }
 
+  const isEventRun = !isFreeTier && eventCreditLimit !== undefined;
   const effectiveCount = isFreeTier
     ? Math.min(recipients.length, freeTierLimit)
-    : recipients.length;
+    : isEventRun
+      ? Math.min(recipients.length, eventCreditLimit)
+      : recipients.length;
   const isOverFreeLimit = isFreeTier && recipients.length > freeTierLimit;
+  const isOverEventLimit = isEventRun && recipients.length > eventCreditLimit;
 
   const active = step === 4;
 
@@ -147,12 +162,32 @@ export function StepPreview({
                 {isOverFreeLimit && (
                   <span> (free plan generates up to {freeTierLimit})</span>
                 )}
+                {isOverEventLimit && (
+                  <span> (one event holds up to {eventCreditLimit})</span>
+                )}
               </p>
               {isFreeTier && (
                 <p className="mt-2 text-sm text-muted-foreground">
                   Free plan: you can generate up to {freeTierLimit} certificate
-                  {freeTierLimit === 1 ? "" : "s"} for preview. Downloads are
-                  available on paid plans.
+                  {freeTierLimit === 1 ? "" : "s"} for preview. Downloads unlock
+                  with a pay-as-you-go event or a paid plan.{" "}
+                  <Link
+                    href="/onboarding?plan=pay-as-you-go"
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    Buy an event for{" "}
+                    {formatFcfa(getDisplayPriceXaf("PAY_AS_YOU_GO"))}
+                  </Link>
+                </p>
+              )}
+              {isEventRun && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Pay-as-you-go event: one event holds up to {eventCreditLimit}{" "}
+                  certificates and uses 1 event credit
+                  {eventCredits === undefined
+                    ? ""
+                    : ` (${eventCredits} available)`}
+                  . Starting the batch spends it.
                 </p>
               )}
             </div>
