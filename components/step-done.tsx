@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { formatFcfa, getDisplayPriceXaf } from "@/lib/pricing";
 
 interface StepDoneProps {
   step: number;
@@ -50,7 +52,7 @@ export function StepDone({
         <h2 className="font-heading text-2xl font-bold">Batch complete</h2>
         <p className="text-muted-foreground">
           {isFreeTier
-            ? `${recipientCount} certificate${recipientCount === 1 ? "" : "s"} generated for preview. Downloads are available on paid plans.`
+            ? `${recipientCount} certificate${recipientCount === 1 ? "" : "s"} generated for preview. Downloads unlock with a pay-as-you-go event or a paid plan.`
             : `${recipientCount} certificate${recipientCount === 1 ? "" : "s"} successfully generated and zipped.`}
         </p>
       </div>
@@ -58,8 +60,14 @@ export function StepDone({
       {isFreeTier ? (
         <div className="flex w-full flex-col items-center gap-3">
           <p className="text-sm text-muted-foreground">
-            Free plan includes preview only. Upgrade to download your
-            certificates.
+            Free plan includes preview only.{" "}
+            <Link
+              href="/onboarding?plan=pay-as-you-go"
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              Buy an event for {formatFcfa(getDisplayPriceXaf("PAY_AS_YOU_GO"))}
+            </Link>{" "}
+            to download your certificates.
           </p>
           <div className="flex w-full flex-col justify-center gap-4 sm:flex-row">
             <Button disabled className="w-full py-4 px-6 sm:flex-1" size="lg">
