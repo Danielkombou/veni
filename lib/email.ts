@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { formatXaf } from "@/lib/pricing";
 import { prisma } from "@/lib/prisma";
 
 const transporter = nodemailer.createTransport({
@@ -57,7 +58,8 @@ export async function sendPaymentReceiptEmail({
   plan: string;
   paymentId: string;
 }) {
-  const formattedAmount = (amount / 100).toLocaleString();
+  // Amounts are whole XAF (see lib/pricing), so there is nothing to divide.
+  const formattedAmount = formatXaf(amount);
 
   await sendEmail({
     to,
