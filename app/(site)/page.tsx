@@ -238,7 +238,7 @@ export default function HomePage() {
       <Hero />
 
       {/* How It Works */}
-      <section id="how-it-works" className="px-4 py-20 sm:px-6 lg:px-8">
+      <section id="how-it-works" className="px-4 py-20 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
@@ -290,7 +290,7 @@ export default function HomePage() {
       </section>
 
       {/* The Operational Friction */}
-      <section className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8">
+      <section className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold tracking-widest text-primary uppercase">
@@ -336,7 +336,7 @@ export default function HomePage() {
       </section>
 
       {/* Product Capabilities */}
-      <section id="why-veni" className="px-4 py-20 sm:px-6 lg:px-8">
+      <section id="why-veni" className="px-4 py-20 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
@@ -587,7 +587,7 @@ export default function HomePage() {
       {/* Who Veni Is For */}
       <section
         id="who-its-for"
-        className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8"
+        className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-12"
       >
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
@@ -637,7 +637,7 @@ export default function HomePage() {
       {/* Transparent Pricing */}
       <section
         id="pricing"
-        className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8"
+        className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-12"
       >
         <div className="mx-auto max-w-6xl">
           <Reveal className="mx-auto max-w-2xl text-center">
@@ -717,7 +717,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="px-4 py-20 sm:px-6 lg:px-8">
+      <section id="faq" className="px-4 py-20 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-4xl">
           <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
