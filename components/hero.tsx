@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-border/60 bg-background px-4 py-20 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden border-b border-border/60 bg-background px-4 py-20 sm:px-6 lg:px-12">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,color-mix(in_oklch,var(--primary)_14%,transparent),transparent)]"
