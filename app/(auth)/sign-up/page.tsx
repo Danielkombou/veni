@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,6 +16,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { signIn, signUp } from "@/lib/auth-client";
+import {
+  type PlanIntent,
+  readPlanIntent,
+  withPlanIntent,
+} from "@/lib/plan-intent";
 
 function GoogleIcon() {
   return (
@@ -53,6 +58,13 @@ export default function SignUpPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  // Set from ?plan= after mount, so the server render and the first client
+  // render match.
+  const [planIntent, setPlanIntent] = useState<PlanIntent | null>(null);
+  useEffect(() => {
+    setPlanIntent(readPlanIntent(window.location.search));
+  }, []);
+  const onboardingUrl = withPlanIntent("/onboarding", planIntent);
 
   const handleEmailSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,14 +75,14 @@ export default function SignUpPage() {
         name,
         email,
         password,
-        callbackURL: "/onboarding",
+        callbackURL: onboardingUrl,
       });
       if (result.error) {
         setError(
           result.error.message || "Failed to create account. Please try again.",
         );
       } else {
-        router.push("/generate");
+        router.push(planIntent ? onboardingUrl : "/generate");
         router.refresh();
       }
     } catch {
@@ -86,7 +98,7 @@ export default function SignUpPage() {
     try {
       await signIn.social({
         provider: "google",
-        callbackURL: "/onboarding",
+        callbackURL: onboardingUrl,
       });
     } catch {
       setError("Failed to sign up with Google. Please try again.");
@@ -178,7 +190,7 @@ export default function SignUpPage() {
         <p className="text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link
-            href="/sign-in"
+            href={withPlanIntent("/sign-in", planIntent)}
             className="text-primary underline-offset-4 hover:underline"
           >
             Sign in
