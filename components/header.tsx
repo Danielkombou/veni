@@ -42,7 +42,7 @@ export function Header() {
           aria-label="Veni home"
         >
           <Image
-            src="/images/veni-logo-green.png"
+            src="/images/veni-logo-green.svg"
             alt=""
             width={223}
             height={172}
@@ -50,10 +50,10 @@ export function Header() {
             className="block h-7 w-auto dark:hidden"
           />
           <Image
-            src="/images/veni-logo-white.png"
+            src="/images/veni-logo-white.svg"
             alt=""
-            width={116}
-            height={85}
+            width={223}
+            height={172}
             priority
             className="hidden h-7 w-auto dark:block"
           />
@@ -118,18 +118,18 @@ export function Header() {
               <SheetHeader>
                 <SheetTitle className="flex items-center gap-2 text-left">
                   <Image
-                    src="/images/veni-logo-green.png"
+                    src="/images/veni-logo-green.svg"
                     alt=""
                     width={223}
                     height={172}
                     className="block h-6 w-auto dark:hidden"
                   />
                   <Image
-                    src="/images/veni-logo-white.png"
+                    src="/images/veni-logo-white.svg"
                     alt=""
-                    width={116}
-                    height={85}
-                    className="hidden h-6 w-auto rounded-sm dark:block"
+                    width={223}
+                    height={172}
+                    className="hidden h-6 w-auto dark:block"
                   />
                   <span>Veni</span>
                 </SheetTitle>
