@@ -30,6 +30,19 @@ describe("pricing section", () => {
     expect(free.queryByText(/up to 3 certificates/i)).toBeNull();
   });
 
+  it("does not promise PDF or ZIP export on the Free Pilot card", () => {
+    render(<HomePage />);
+
+    const free = planCard("Free Pilot");
+    expect(free.queryByText(/pdf|zip/i)).toBeNull();
+    expect(free.getByText(/preview only/i)).toBeInTheDocument();
+
+    // Downloads are what the paid options sell.
+    expect(
+      planCard("Pay-as-you-go").getByText(/zip download/i),
+    ).toBeInTheDocument();
+  });
+
   it("offers a pay-as-you-go plan between the free and monthly plans", () => {
     render(<HomePage />);
 

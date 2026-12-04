@@ -1,8 +1,10 @@
 "use client";
 
 import { FileSpreadsheet, Upload } from "lucide-react";
+import { m } from "motion/react";
 import { useRef, useState } from "react";
 
+import { STEP_MOTION } from "@/components/motion/step-motion";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -30,7 +32,8 @@ export function StepNames({
   const active = step === 2;
 
   return (
-    <section
+    <m.section
+      {...STEP_MOTION}
       className={cn(
         "rounded-lg border p-6 transition-colors lg:p-8",
         active
@@ -69,7 +72,7 @@ export function StepNames({
           </Button>
         </div>
       )}
-    </section>
+    </m.section>
   );
 }
 

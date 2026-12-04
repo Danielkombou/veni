@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   DEFAULT_MONTHLY_PRICE_XAF,
+  DEFAULT_PAYG_PRICE_XAF,
   DEFAULT_YEARLY_PRICE_XAF,
   formatFcfa,
   getChargePriceXaf,
@@ -50,5 +51,21 @@ describe("plan prices in whole FCFA", () => {
   it("formats prices with thousands separators", () => {
     expect(formatFcfa(15_000)).toBe("15,000 FCFA");
     expect(formatFcfa(150_000)).toBe("150,000 FCFA");
+  });
+
+  it("prices one pay-as-you-go event at 5,000 whole XAF by default", () => {
+    vi.stubEnv("PAYG_PRICE_XAF", "");
+    vi.stubEnv("NEXT_PUBLIC_PAYG_PRICE_XAF", "");
+    expect(DEFAULT_PAYG_PRICE_XAF).toBe(5_000);
+    expect(getChargePriceXaf("PAY_AS_YOU_GO")).toBe(5_000);
+    expect(getDisplayPriceXaf("PAY_AS_YOU_GO")).toBe(5_000);
+    expect(formatFcfa(getChargePriceXaf("PAY_AS_YOU_GO"))).toBe("5,000 FCFA");
+  });
+
+  it("lets PAYG_PRICE_XAF override the per-event price", () => {
+    vi.stubEnv("PAYG_PRICE_XAF", "6000");
+    expect(getChargePriceXaf("PAY_AS_YOU_GO")).toBe(6_000);
+    vi.stubEnv("PAYG_PRICE_XAF", "oops");
+    expect(getChargePriceXaf("PAY_AS_YOU_GO")).toBe(5_000);
   });
 });

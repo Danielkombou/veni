@@ -16,6 +16,7 @@ vi.mock("@/lib/prisma", () => ({
   prisma: {
     member: { findFirst: vi.fn(async () => ({ role: "owner" })) },
     organization: { findUnique: vi.fn(async () => ({ id: "org_1" })) },
+    payment: { create: mocks.paymentCreate },
     $transaction: vi.fn(async (fn: (tx: unknown) => Promise<void>) =>
       fn({
         subscription: { upsert: vi.fn(async () => ({ id: "sub_1" })) },
@@ -38,6 +39,7 @@ function request(plan: string) {
 beforeEach(() => {
   vi.stubEnv("MONTHLY_PRICE_XAF", "");
   vi.stubEnv("YEARLY_PRICE_XAF", "");
+  vi.stubEnv("PAYG_PRICE_XAF", "");
   mocks.getSession.mockResolvedValue({
     user: { id: "user_1", email: "owner@example.com" },
   });
@@ -80,5 +82,45 @@ describe("create-payment-link amounts", () => {
     expect(mocks.createLink).toHaveBeenCalledWith(
       expect.objectContaining({ amount: 20_000 }),
     );
+  });
+
+  it("charges a pay-as-you-go event 5,000 whole XAF as one payment", async () => {
+    const res = await POST(request("PAY_AS_YOU_GO"));
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      paymentUrl: "https://pay.test/x",
+      transId: "t1",
+    });
+    expect(mocks.createLink).toHaveBeenCalledWith(
+      expect.objectContaining({
+        amount: 5_000,
+        redirectUrl: expect.stringContaining("plan=PAY_AS_YOU_GO"),
+      }),
+    );
+    expect(mocks.paymentCreate).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        organizationId: "org_1",
+        amount: 5_000,
+        currency: "XAF",
+        status: "PENDING",
+        purpose: "ONE_TIME",
+        providerPaymentId: "t1",
+      }),
+    });
+  });
+
+  it("lets PAYG_PRICE_XAF override the pay-as-you-go amount", async () => {
+    vi.stubEnv("PAYG_PRICE_XAF", "7500");
+    await POST(request("PAY_AS_YOU_GO"));
+
+    expect(mocks.createLink).toHaveBeenCalledWith(
+      expect.objectContaining({ amount: 7_500 }),
+    );
+  });
+
+  it("still rejects an unknown plan", async () => {
+    const res = await POST(request("LIFETIME"));
+    expect(res.status).toBe(400);
   });
 });

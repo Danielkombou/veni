@@ -41,6 +41,18 @@ Parity means all of this matches:
 
 Branding and the design system are the two deliberate exceptions. This app uses Veni branding, and the purple theme is replaced by the Veni theme below. Nothing else may differ.
 
+## Design preservation rule
+
+Preserve the current Veni design architecture on every future update, unless the user explicitly requests a redesign. This means keep these stable:
+
+- **Typography:** Outfit for sans/UI, Nunito for serif/display headings, JetBrains Mono for mono/labels, and the existing heading/body size and weight hierarchy.
+- **Colors:** the Veni green primary and existing neutral/token palette in `app/globals.css`; use semantic theme tokens (`bg-primary`, `text-muted-foreground`, `border-border`, etc.), not ad hoc colors.
+- **Spacing and layout rhythm:** keep the established section padding, card padding, gaps, and content widths; do not introduce a denser/looser visual rhythm by accident.
+- **Borders/radius:** keep the established shape language (square controls, `rounded-lg` cards/panels, circular elements only where inherently circular).
+- **Component visual patterns:** reuse existing card, button, badge, form, step-card, and section patterns before inventing new ones.
+
+When adding or changing UI, adapt the new work to this design system instead of replacing it. Do not "modernize" by swapping fonts, palette, radii, casing, or spacing unless the user asked for that specific visual change.
+
 ## Branding
 
 The name is **Veni**. Capital V, lowercase eni. Never use the old product name in anything user facing.

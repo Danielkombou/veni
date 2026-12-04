@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { Press } from "@/components/motion/press";
+import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
@@ -13,33 +15,45 @@ export function Hero() {
 
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="font-serif text-4xl font-medium tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Make every event easier to manage.
-          </h1>
+          <Reveal immediate>
+            <h1 className="font-serif text-4xl font-medium tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              Make every event easier to manage.
+            </h1>
+          </Reveal>
 
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground lg:text-xl">
-            Veni simplifies high-volume certificate generation today, laying the
-            foundation for unified event planning, registration, and attendee
-            operations.
-          </p>
+          <Reveal immediate delay={0.08}>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground lg:text-xl">
+              Veni simplifies high-volume certificate generation today, laying
+              the foundation for unified event planning, registration, and
+              attendee operations.
+            </p>
+          </Reveal>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button
-              size="lg"
-              nativeButton={false}
-              render={<Link href="/generate" />}
-            >
-              Get Started Free (No Card Required)
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              nativeButton={false}
-              render={<Link href="/#how-it-works" />}
-            >
-              See How It Works
-            </Button>
-          </div>
+          <Reveal
+            immediate
+            delay={0.16}
+            className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
+          >
+            <Press>
+              <Button
+                size="lg"
+                nativeButton={false}
+                render={<Link href="/generate" />}
+              >
+                Get Started Free (No Card Required)
+              </Button>
+            </Press>
+            <Press>
+              <Button
+                variant="outline"
+                size="lg"
+                nativeButton={false}
+                render={<Link href="/#how-it-works" />}
+              >
+                See How It Works
+              </Button>
+            </Press>
+          </Reveal>
         </div>
 
         {/* Workspace showcase */}

@@ -60,6 +60,60 @@ export const reconcileFapshiPayment = inngest.createFunction(
       return { idempotent: true, paymentId: payment.id };
     }
 
+    if (payment.purpose === "ONE_TIME" && status === "SUCCEEDED") {
+      // A pay-as-you-go event. Marking the payment SUCCEEDED and adding the
+      // credit happen in one transaction, and only the call that flips the
+      // status adds a credit, so a redelivered webhook never credits twice.
+      // This keys off the payment purpose, not its metadata, because the
+      // webhook payload replaces the metadata.
+      const credited = await step.run("grant-event-credit", async () =>
+        prisma.$transaction(async (tx) => {
+          const claimed = await tx.payment.updateMany({
+            where: { id: payment.id, status: { not: "SUCCEEDED" } },
+            data: {
+              status: "SUCCEEDED",
+              metadata: payload as Prisma.InputJsonObject,
+              confirmedAt: new Date(),
+            },
+          });
+          if (claimed.count === 0) return false;
+
+          const org = await tx.organization.update({
+            where: { id: payment.organizationId },
+            data: { eventCredits: { increment: 1 } },
+            select: { ownerId: true },
+          });
+          await tx.organization.updateMany({
+            where: { id: payment.organizationId, plan: "FREE_PILOT" },
+            data: { plan: "PAY_AS_YOU_GO" },
+          });
+          if (org.ownerId) {
+            await tx.user.update({
+              where: { id: org.ownerId },
+              data: { onboardingCompleted: true, onboardingStep: 5 },
+            });
+          }
+          await tx.auditEvent.create({
+            data: {
+              organizationId: payment.organizationId,
+              action: "event_credit_granted",
+              targetType: "Payment",
+              targetId: payment.id,
+              metadata: { paymentId: payment.id, providerPaymentId },
+            },
+          });
+          return true;
+        }),
+      );
+
+      return {
+        success: true,
+        paymentId: payment.id,
+        status,
+        creditGranted: credited,
+      };
+    }
+
     const updatedPayment = await step.run("update-payment", async () => {
       return prisma.payment.update({
         where: { id: payment.id },

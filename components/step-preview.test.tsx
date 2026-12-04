@@ -343,3 +343,48 @@ describe("StepPreview accessibility (AC-1, AC-9)", () => {
     expect(progressBar).toHaveAttribute("aria-valuenow", "75");
   });
 });
+
+describe("StepPreview pay-as-you-go event (250 cap)", () => {
+  const manyRecipients = Array.from({ length: 300 }, (_, i) => ({
+    name: `Person ${i + 1}`,
+  }));
+
+  it("caps an event run at 250 certificates and says so", () => {
+    render(
+      <StepPreview
+        {...defaultProps}
+        recipients={manyRecipients}
+        eventCreditLimit={250}
+        eventCredits={2}
+      />,
+    );
+
+    expect(
+      screen.getByRole("button", { name: /generate 250 certificates$/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/\(one event holds up to 250\)/i),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/uses 1 event credit/i)).toHaveTextContent(
+      "2 available",
+    );
+  });
+
+  it("does not cap an event run below 250", () => {
+    render(<StepPreview {...defaultProps} eventCreditLimit={250} />);
+    expect(
+      screen.getByRole("button", { name: /generate 3 certificates$/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/\(one event holds up to/i),
+    ).not.toBeInTheDocument();
+  });
+
+  it("offers the free tier a 5,000 FCFA event", () => {
+    render(<StepPreview {...defaultProps} isFreeTier />);
+
+    const link = screen.getByRole("link", { name: /buy an event for/i });
+    expect(link).toHaveAttribute("href", "/onboarding?plan=pay-as-you-go");
+    expect(link).toHaveTextContent("5,000 FCFA");
+  });
+});

@@ -11,6 +11,7 @@ enum Plan {
   FREE_PILOT
   MONTHLY
   YEARLY
+  PAY_AS_YOU_GO
 }
 
 enum SubscriptionStatus {
@@ -167,6 +168,9 @@ model Organization {
   subscriptionStatus    SubscriptionStatus @default(TRIALING)
   subscriptionEndsAt    DateTime?
   certificatesUsed      Int       @default(0)
+  // Unspent pay-as-you-go event credits. Each one covers one event of up to
+  // PAYG_EVENT_CERTIFICATE_LIMIT certificates (see lib/plans.ts).
+  eventCredits          Int       @default(0)
   website               String?
   size                  OrgSize?
 
