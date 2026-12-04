@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { ThemeToggle } from "@/components/theme-toggle";
+
 export function Footer({ year }: { year: number }) {
   const [current, setCurrent] = useState(year);
 
@@ -16,8 +18,9 @@ export function Footer({ year }: { year: number }) {
   }, [year]);
 
   return (
-    <footer className="border-t border-border px-6 py-10 text-center text-sm text-muted-foreground">
+    <footer className="flex flex-col items-center gap-4 border-t border-border px-6 py-10 text-center text-sm text-muted-foreground">
       <p>&copy; {current} Veni. All rights reserved.</p>
+      <ThemeToggle />
     </footer>
   );
 }
