@@ -1,16 +1,8 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { createFapshiPaymentLink } from "@/lib/fapshi";
+import { getChargePriceXaf } from "@/lib/pricing";
 import { prisma } from "@/lib/prisma";
-
-type Plan = "MONTHLY" | "YEARLY";
-
-function getPlanAmount(plan: Plan): number {
-  if (plan === "MONTHLY") {
-    return Number(process.env.MONTHLY_PRICE_XAF || "500000");
-  }
-  return Number(process.env.YEARLY_PRICE_XAF || "5000000");
-}
 
 export async function POST(request: Request) {
   const session = await auth.api.getSession({ headers: request.headers });
@@ -70,7 +62,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const amount = getPlanAmount(plan);
+  const amount = getChargePriceXaf(plan);
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
   const redirectUrl = `${appUrl}/onboarding/complete?organizationId=${encodeURIComponent(organizationId)}`;
 
