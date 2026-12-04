@@ -1,7 +1,9 @@
 "use client";
 
+import { m } from "motion/react";
 import { useState } from "react";
 
+import { STEP_MOTION } from "@/components/motion/step-motion";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -69,7 +71,8 @@ export function StepPosition({
   const active = step === 3;
 
   return (
-    <section
+    <m.section
+      {...STEP_MOTION}
       className={cn(
         "rounded-lg border p-6 transition-colors lg:p-8",
         active
@@ -261,7 +264,7 @@ export function StepPosition({
           </Button>
         </div>
       )}
-    </section>
+    </m.section>
   );
 }
 
