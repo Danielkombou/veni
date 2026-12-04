@@ -2,7 +2,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { auth } from "@/lib/auth";
-import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
+import {
+  FREE_PILOT_CERTIFICATE_LIMIT,
+  PAYG_EVENT_CERTIFICATE_LIMIT,
+} from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
 
 const FREE_PILOT_ACTIVE_MESSAGE = `Your Free Pilot plan is active. You can generate up to ${FREE_PILOT_CERTIFICATE_LIMIT} certificate${FREE_PILOT_CERTIFICATE_LIMIT === 1 ? "" : "s"} for preview.`;
@@ -34,10 +37,20 @@ export default async function OnboardingCompletePage({
   } else if (orgId && session?.user) {
     const org = await prisma.organization.findFirst({
       where: { id: orgId, ownerId: session.user.id },
-      select: { subscriptionStatus: true, plan: true },
+      select: { subscriptionStatus: true, plan: true, eventCredits: true },
     });
 
-    if (org?.subscriptionStatus === "ACTIVE") {
+    if (params.plan === "PAY_AS_YOU_GO") {
+      // Fapshi redirects here before its webhook may have landed, so a credit
+      // that is not there yet is "being added", not a failure.
+      if (org && org.eventCredits > 0) {
+        const credits = org.eventCredits;
+        statusMessage = `Payment received. You have ${credits} event credit${credits === 1 ? "" : "s"}. Each one covers an event of up to ${PAYG_EVENT_CERTIFICATE_LIMIT} certificates with PDF and ZIP download.`;
+      } else {
+        statusMessage =
+          "Payment received. Your event credit is being added. If it doesn’t appear shortly, refresh this page.";
+      }
+    } else if (org?.subscriptionStatus === "ACTIVE") {
       await prisma.user.update({
         where: { id: session.user.id },
         data: { onboardingCompleted: true, onboardingStep: 5 },

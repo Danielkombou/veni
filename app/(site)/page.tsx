@@ -20,8 +20,14 @@ import Link from "next/link";
 
 import { FaqAccordion, type FaqItem } from "@/components/faq-accordion";
 import { Hero } from "@/components/hero";
+import { Press } from "@/components/motion/press";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
+import {
+  FREE_PILOT_CERTIFICATE_LIMIT,
+  PAYG_EVENT_CERTIFICATE_LIMIT,
+} from "@/lib/plans";
+import { formatFcfa, getDisplayPriceXaf } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 const STEPS = [
@@ -138,7 +144,7 @@ const PRICING = [
     features: [
       "1 trial batch included",
       `${FREE_PILOT_CERTIFICATES} for preview`,
-      "PDF and streaming ZIP export",
+      "Preview only, downloads need a paid option",
       "No credit card required",
     ],
     ctaLabel: "Start Free",
@@ -151,12 +157,12 @@ const PRICING = [
     // four such events or 3,750 FCFA each, so regular organisers still save by
     // subscribing, while a one-off event costs a third of a month.
     name: "Pay-as-you-go",
-    price: "5,000 FCFA",
+    price: formatFcfa(getDisplayPriceXaf("PAY_AS_YOU_GO")),
     period: "/ event",
     description: "For one-off events. No monthly or yearly commitment.",
     features: [
       "Pay only for the events you run",
-      "Up to 250 certificates per event",
+      `Up to ${PAYG_EVENT_CERTIFICATE_LIMIT} certificates per event`,
       "Full certificate engine and ZIP download",
       "MTN MoMo, Orange Money & Card",
     ],
@@ -234,7 +240,7 @@ export default function HomePage() {
       {/* How It Works */}
       <section id="how-it-works" className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               From template to batch in five steps
             </h2>
@@ -242,7 +248,7 @@ export default function HomePage() {
               A connected workflow that turns a single certificate design and
               attendee roster into print-ready PDFs in minutes.
             </p>
-          </div>
+          </Reveal>
 
           <div className="relative mt-14">
             {/* Horizontal connecting line on desktop */}
@@ -251,11 +257,16 @@ export default function HomePage() {
               className="pointer-events-none absolute top-11 right-16 left-16 hidden h-px bg-border lg:block"
             />
 
-            <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            <RevealGroup
+              as="ol"
+              className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5"
+            >
               {STEPS.map((step) => {
                 const Icon = step.icon;
                 return (
-                  <li
+                  <RevealItem
+                    as="li"
+                    hover
                     key={step.title}
                     className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-xs"
                   >
@@ -270,10 +281,10 @@ export default function HomePage() {
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {step.description}
                     </p>
-                  </li>
+                  </RevealItem>
                 );
               })}
-            </ol>
+            </RevealGroup>
           </div>
         </div>
       </section>
@@ -281,7 +292,7 @@ export default function HomePage() {
       {/* The Operational Friction */}
       <section className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold tracking-widest text-primary uppercase">
               The Operational Friction
             </p>
@@ -292,13 +303,14 @@ export default function HomePage() {
               Event teams lose days juggling disconnected tools between
               attendance lists and credential issuance.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {FRICTION_POINTS.map((item) => {
               const Icon = item.icon;
               return (
-                <div
+                <RevealItem
+                  hover
                   key={item.title}
                   className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-xs"
                 >
@@ -316,17 +328,17 @@ export default function HomePage() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
-                </div>
+                </RevealItem>
               );
             })}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {/* Product Capabilities */}
       <section id="why-veni" className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Engineered for event operations
             </h2>
@@ -334,11 +346,14 @@ export default function HomePage() {
               Clean, high-fidelity output built for high-volume events, from
               first template upload to final ZIP export.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {/* 1. Template Management */}
-            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
+            <RevealItem
+              hover
+              className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs"
+            >
               <div className="border-b border-border bg-muted/35 p-5">
                 <div className="rounded-lg border border-border bg-background p-4">
                   <div className="flex items-center gap-2.5">
@@ -375,10 +390,13 @@ export default function HomePage() {
                   rasterised at a capped print-ready resolution.
                 </p>
               </div>
-            </div>
+            </RevealItem>
 
             {/* 2. Recipient Parsing */}
-            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
+            <RevealItem
+              hover
+              className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs"
+            >
               <div className="border-b border-border bg-muted/35 p-5">
                 <div className="rounded-lg border border-border bg-background p-3">
                   <div className="divide-y divide-border text-xs">
@@ -415,10 +433,13 @@ export default function HomePage() {
                   with automatic title casing and number cleanup.
                 </p>
               </div>
-            </div>
+            </RevealItem>
 
             {/* 3. Smart Typography */}
-            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
+            <RevealItem
+              hover
+              className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs"
+            >
               <div className="border-b border-border bg-muted/35 p-5">
                 <div className="flex flex-col items-center justify-center rounded-lg border border-border bg-background p-4">
                   <span className="rounded-md border border-primary/50 bg-primary/10 px-3 py-1 font-heading text-sm font-bold text-foreground">
@@ -447,10 +468,13 @@ export default function HomePage() {
                   and control how many names display in full versus initials.
                 </p>
               </div>
-            </div>
+            </RevealItem>
 
             {/* 4. Live WYSIWYG Preview */}
-            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
+            <RevealItem
+              hover
+              className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs"
+            >
               <div className="border-b border-border bg-muted/35 p-5">
                 <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background p-4">
                   <div className="flex-1 rounded-md border border-border bg-background p-3 text-center text-foreground">
@@ -480,10 +504,13 @@ export default function HomePage() {
                   tweak placement, font, and colour before export.
                 </p>
               </div>
-            </div>
+            </RevealItem>
 
             {/* 5. Batch ZIP Export */}
-            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
+            <RevealItem
+              hover
+              className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs"
+            >
               <div className="border-b border-border bg-muted/35 p-5">
                 <div className="rounded-lg border border-border bg-background p-4">
                   <div className="flex items-center justify-between text-xs">
@@ -512,10 +539,13 @@ export default function HomePage() {
                   entire batch straight to disk as a ZIP.
                 </p>
               </div>
-            </div>
+            </RevealItem>
 
             {/* 6. Generation History */}
-            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs">
+            <RevealItem
+              hover
+              className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs"
+            >
               <div className="border-b border-border bg-muted/35 p-5">
                 <div className="space-y-2 rounded-lg border border-border bg-background p-3.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
@@ -549,8 +579,8 @@ export default function HomePage() {
                   and quick re-downloads for your organisation.
                 </p>
               </div>
-            </div>
-          </div>
+            </RevealItem>
+          </RevealGroup>
         </div>
       </section>
 
@@ -560,7 +590,7 @@ export default function HomePage() {
         className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Built for teams issuing at scale
             </h2>
@@ -568,12 +598,13 @@ export default function HomePage() {
               Purpose-built for educators, event operators, and community leads
               who care about precision and speed.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {AUDIENCES.map((audience) => {
               return (
-                <div
+                <RevealItem
+                  hover
                   key={audience.title}
                   className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-xs"
                 >
@@ -596,10 +627,10 @@ export default function HomePage() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </RevealItem>
               );
             })}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
@@ -609,7 +640,7 @@ export default function HomePage() {
         className="border-y border-border/70 bg-muted/45 px-4 py-20 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Simple, transparent pricing
             </h2>
@@ -617,11 +648,12 @@ export default function HomePage() {
               Start free with our pilot batch, pay per event, or subscribe as
               you scale, with local FCFA pricing and Mobile Money support.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <RevealGroup className="mt-14 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {PRICING.map((plan) => (
-              <div
+              <RevealItem
+                hover
                 key={plan.name}
                 className={cn(
                   "relative flex h-full min-w-0 flex-col justify-between rounded-lg border bg-card p-6 shadow-xs",
@@ -667,36 +699,38 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-8 pt-2">
-                  <Button
-                    className="w-full whitespace-normal text-center"
-                    variant={plan.highlighted ? "default" : "outline"}
-                    nativeButton={false}
-                    render={<Link href={plan.ctaHref} />}
-                  >
-                    {plan.ctaLabel}
-                  </Button>
+                  <Press className="w-full">
+                    <Button
+                      className="w-full whitespace-normal text-center"
+                      variant={plan.highlighted ? "default" : "outline"}
+                      nativeButton={false}
+                      render={<Link href={plan.ctaHref} />}
+                    >
+                      {plan.ctaLabel}
+                    </Button>
+                  </Press>
                 </div>
-              </div>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {/* FAQ */}
       <section id="faq" className="px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <h2 className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
               Frequently Asked Questions
             </h2>
             <p className="mt-3 text-base text-muted-foreground">
               Everything you need to know about Veni, batch export, and pricing.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-10">
+          <Reveal className="mt-10">
             <FaqAccordion items={FAQS} />
-          </div>
+          </Reveal>
         </div>
       </section>
     </main>
