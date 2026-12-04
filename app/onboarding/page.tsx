@@ -20,10 +20,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
+import {
+  FREE_PILOT_CERTIFICATE_LIMIT,
+  PAYG_EVENT_CERTIFICATE_LIMIT,
+} from "@/lib/plans";
 import { formatFcfa, getDisplayPriceXaf } from "@/lib/pricing";
 
-type Plan = "FREE_PILOT" | "MONTHLY" | "YEARLY";
+type Plan = "FREE_PILOT" | "PAY_AS_YOU_GO" | "MONTHLY" | "YEARLY";
 type OrgSize = "SIZE_1_10" | "SIZE_11_50" | "SIZE_51_200" | "SIZE_200_PLUS";
 
 type OnboardingData = {
@@ -49,6 +52,14 @@ function slugify(value: string) {
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+/** The landing pricing card links here as /sign-up?plan=pay-as-you-go. */
+function wantsPayAsYouGo(): boolean {
+  if (typeof window === "undefined") return false;
+  return (
+    new URLSearchParams(window.location.search).get("plan") === "pay-as-you-go"
+  );
 }
 
 export default function OnboardingPage() {
@@ -83,11 +94,16 @@ export default function OnboardingPage() {
           };
         };
         if (cancelled) return;
-        if (json.completed) {
+        const payg = wantsPayAsYouGo();
+        // Someone who already finished onboarding can still buy an event: they
+        // land on the plan step with it selected instead of being sent away.
+        if (json.completed && !payg) {
           router.push("/onboarding/complete?plan=FREE_PILOT");
           return;
         }
-        const resumeStep = Math.min(Math.max((json.step || 0) + 1, 1), 4);
+        const resumeStep = json.completed
+          ? 4
+          : Math.min(Math.max((json.step || 0) + 1, 1), 4);
         setStep(resumeStep);
         setData({
           source: json.data?.source || json.profile?.source || "",
@@ -99,7 +115,7 @@ export default function OnboardingPage() {
           orgWebsite: json.data?.orgWebsite || "",
           orgSize: (json.data?.orgSize as OrgSize | "") || "",
           organizationId: json.data?.organizationId || "",
-          plan: json.data?.plan as Plan | undefined,
+          plan: payg ? "PAY_AS_YOU_GO" : (json.data?.plan as Plan | undefined),
         });
       } catch {
         if (!cancelled) setError("Failed to load onboarding. Please refresh.");
@@ -360,6 +376,12 @@ export default function OnboardingPage() {
                   title: "Free Pilot",
                   desc: `Preview up to ${FREE_PILOT_CERTIFICATE_LIMIT} certificate${FREE_PILOT_CERTIFICATE_LIMIT === 1 ? "" : "s"}. No downloads.`,
                   price: "0 FCFA",
+                },
+                {
+                  value: "PAY_AS_YOU_GO" as const,
+                  title: "Pay as you go",
+                  desc: `One event: up to ${PAYG_EVENT_CERTIFICATE_LIMIT} certificates with PDF and ZIP download. One payment, no subscription.`,
+                  price: `${formatFcfa(getDisplayPriceXaf("PAY_AS_YOU_GO"))} / event`,
                 },
                 {
                   value: "MONTHLY" as const,
