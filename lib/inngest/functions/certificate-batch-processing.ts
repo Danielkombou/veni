@@ -2,6 +2,7 @@ import { inngest } from "@/lib/inngest/client";
 import {
   canGenerateCertificates,
   FREE_PILOT_CERTIFICATE_LIMIT,
+  PAYG_EVENT_CERTIFICATE_LIMIT,
 } from "@/lib/plans";
 import { prisma } from "@/lib/prisma";
 
@@ -48,15 +49,14 @@ export const processCertificateBatch = inngest.createFunction(
         select: { plan: true, certificatesUsed: true },
       });
       if (!org) throw new Error("Organization not found");
-      if (
-        !canGenerateCertificates(
-          org.plan,
-          org.certificatesUsed,
-          recipients.length,
-        )
-      ) {
+      // A pay-as-you-go event spends its credit when it starts, so the cap is
+      // per event: earlier events never count towards it.
+      const used = org.plan === "PAY_AS_YOU_GO" ? 0 : org.certificatesUsed;
+      if (!canGenerateCertificates(org.plan, used, recipients.length)) {
         throw new Error(
-          `Free tier can generate up to ${FREE_PILOT_CERTIFICATE_LIMIT} certificate.`,
+          org.plan === "PAY_AS_YOU_GO"
+            ? `A pay-as-you-go event can generate up to ${PAYG_EVENT_CERTIFICATE_LIMIT} certificates.`
+            : `Free tier can generate up to ${FREE_PILOT_CERTIFICATE_LIMIT} certificate.`,
         );
       }
     });
