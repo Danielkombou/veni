@@ -249,7 +249,10 @@ export async function POST(request: Request) {
       });
     }
 
-    if (plan === "MONTHLY" || plan === "YEARLY") {
+    // PAY_AS_YOU_GO is a one-off payment, not a subscription: the payment
+    // webhook adds an event credit and the organisation keeps its plan until
+    // then, so nothing changes on the organisation here.
+    if (plan === "MONTHLY" || plan === "YEARLY" || plan === "PAY_AS_YOU_GO") {
       await prisma.user.update({
         where: { id: userId },
         data: {
