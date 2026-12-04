@@ -7,7 +7,7 @@ export default function OnboardingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-background px-4 py-10">
+    <div className="flex min-h-screen flex-col bg-background px-4 py-10 sm:px-6 lg:px-12">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
         <Link
           href="/"
