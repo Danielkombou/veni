@@ -294,7 +294,7 @@ export default function GeneratePage() {
   return (
     <section
       id="generator-flow"
-      className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-16"
+      className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-16 sm:px-6 lg:px-12"
     >
       {/* This route's one h1. The visible headings are the five step cards, so a
           hidden page title keeps the heading order from skipping a level. */}
