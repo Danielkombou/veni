@@ -8,12 +8,15 @@
  */
 export const DEFAULT_MONTHLY_PRICE_XAF = 15_000;
 export const DEFAULT_YEARLY_PRICE_XAF = 150_000;
+/** One pay-as-you-go event: a single payment, not a subscription. */
+export const DEFAULT_PAYG_PRICE_XAF = 5_000;
 
-export type PaidPlan = "MONTHLY" | "YEARLY";
+export type PaidPlan = "MONTHLY" | "YEARLY" | "PAY_AS_YOU_GO";
 
 const DEFAULT_PRICES_XAF: Record<PaidPlan, number> = {
   MONTHLY: DEFAULT_MONTHLY_PRICE_XAF,
   YEARLY: DEFAULT_YEARLY_PRICE_XAF,
+  PAY_AS_YOU_GO: DEFAULT_PAYG_PRICE_XAF,
 };
 
 /**
@@ -28,12 +31,12 @@ export function parsePriceXaf(raw: string | undefined, fallback: number) {
 
 /** The amount the payment provider is asked to collect for a plan. */
 export function getChargePriceXaf(plan: PaidPlan): number {
-  return parsePriceXaf(
-    plan === "MONTHLY"
-      ? process.env.MONTHLY_PRICE_XAF
-      : process.env.YEARLY_PRICE_XAF,
-    DEFAULT_PRICES_XAF[plan],
-  );
+  const raw = {
+    MONTHLY: process.env.MONTHLY_PRICE_XAF,
+    YEARLY: process.env.YEARLY_PRICE_XAF,
+    PAY_AS_YOU_GO: process.env.PAYG_PRICE_XAF,
+  }[plan];
+  return parsePriceXaf(raw, DEFAULT_PRICES_XAF[plan]);
 }
 
 /**
@@ -42,12 +45,12 @@ export function getChargePriceXaf(plan: PaidPlan): number {
  * each plan is spelled out here instead of indexing process.env.
  */
 export function getDisplayPriceXaf(plan: PaidPlan): number {
-  return parsePriceXaf(
-    plan === "MONTHLY"
-      ? process.env.NEXT_PUBLIC_MONTHLY_PRICE_XAF
-      : process.env.NEXT_PUBLIC_YEARLY_PRICE_XAF,
-    DEFAULT_PRICES_XAF[plan],
-  );
+  const raw = {
+    MONTHLY: process.env.NEXT_PUBLIC_MONTHLY_PRICE_XAF,
+    YEARLY: process.env.NEXT_PUBLIC_YEARLY_PRICE_XAF,
+    PAY_AS_YOU_GO: process.env.NEXT_PUBLIC_PAYG_PRICE_XAF,
+  }[plan];
+  return parsePriceXaf(raw, DEFAULT_PRICES_XAF[plan]);
 }
 
 /** 15000 -> "15,000". Fixed locale so server and client render the same. */
