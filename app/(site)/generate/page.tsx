@@ -300,54 +300,6 @@ export default function GeneratePage() {
           hidden page title keeps the heading order from skipping a level. */}
       <h1 className="sr-only">Generate certificates</h1>
 
-      <ol
-        aria-label="Progress"
-        className="flex flex-wrap items-center gap-x-2 gap-y-2 rounded-xl border border-border bg-card px-4 py-3 shadow-sm"
-      >
-        {FLOW_STEPS.map((item, index) => {
-          const state =
-            item.number < step
-              ? "done"
-              : item.number === step
-                ? "current"
-                : "todo";
-          return (
-            <li key={item.number} className="flex items-center gap-2">
-              {index > 0 && (
-                <span aria-hidden className="mr-1 h-px w-4 bg-border" />
-              )}
-              <span
-                className={cn(
-                  "inline-flex size-6 items-center justify-center rounded-full border font-mono text-[11px] font-bold",
-                  state === "current" &&
-                    "border-primary bg-primary text-primary-foreground",
-                  state === "done" &&
-                    "border-primary/30 bg-primary/10 text-primary",
-                  state === "todo" &&
-                    "border-border bg-muted text-muted-foreground",
-                )}
-              >
-                {state === "done" ? (
-                  <Check className="size-3.5" aria-hidden />
-                ) : (
-                  item.number
-                )}
-              </span>
-              <span
-                className={cn(
-                  "text-xs font-semibold uppercase tracking-widest",
-                  state === "current"
-                    ? "text-foreground"
-                    : "text-muted-foreground",
-                )}
-              >
-                {item.label}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
@@ -360,7 +312,7 @@ export default function GeneratePage() {
 
         <ol
           aria-label="Progress"
-          className="flex flex-wrap items-center gap-y-3"
+          className="flex flex-wrap items-center gap-y-3 rounded-lg border border-border bg-card px-4 py-3 shadow-sm"
         >
           {FLOW_STEPS.map((item) => {
             const done = item.number < step;

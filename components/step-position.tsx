@@ -71,17 +71,17 @@ export function StepPosition({
   return (
     <section
       className={cn(
-        "rounded-xl border p-6 transition-colors lg:p-8",
+        "rounded-lg border p-6 transition-colors lg:p-8",
         active
-          ? "border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20"
+          ? "border-primary/50 bg-card shadow-xl"
           : "border-border bg-muted",
       )}
     >
-      <div className="mb-6 flex items-center gap-2 sm:gap-3">
+      <div className="mb-4 flex items-center gap-3 sm:gap-4">
         <span className="inline-flex items-center rounded-md border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-sm font-bold text-primary">
           Step 3
         </span>
-        <h2 className="font-heading text-xl font-semibold tracking-tight">
+        <h2 className="font-heading text-xl font-semibold">
           Map Name Column, Format &amp; Style
         </h2>
       </div>
@@ -275,7 +275,7 @@ function StepPositionField({
   hint?: string;
 }) {
   return (
-    <div className="flex flex-col gap-1 p-4 rounded-lg border border-border bg-muted">
+    <div className="flex flex-col gap-1 rounded-lg border border-border bg-muted p-4">
       <Label className="text-xs font-semibold uppercase text-muted-foreground">
         {title}
       </Label>

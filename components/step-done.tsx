@@ -28,7 +28,7 @@ export function StepDone({
   const firstPdfName = generatedPdfs[0]?.name || "Certificate.pdf";
 
   return (
-    <section className="rounded-xl border p-6 lg:p-8 text-center flex flex-col items-center gap-6 border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20">
+    <section className="flex flex-col items-center gap-6 rounded-lg border border-primary/50 bg-card p-6 text-center shadow-xl lg:p-8">
       <div className="flex flex-col items-center gap-3">
         <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground">
           <svg
@@ -47,9 +47,7 @@ export function StepDone({
             <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
         </div>
-        <h2 className="font-heading text-2xl font-bold tracking-tight">
-          Batch complete
-        </h2>
+        <h2 className="font-heading text-2xl font-bold">Batch complete</h2>
         <p className="text-muted-foreground">
           {isFreeTier
             ? `${recipientCount} certificate${recipientCount === 1 ? "" : "s"} generated for preview. Downloads are available on paid plans.`

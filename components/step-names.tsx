@@ -32,18 +32,18 @@ export function StepNames({
   return (
     <section
       className={cn(
-        "rounded-xl border p-6 transition-colors lg:p-8",
+        "rounded-lg border p-6 transition-colors lg:p-8",
         active
-          ? "border-primary/60 bg-primary/5 shadow-xl ring-1 ring-primary/20"
+          ? "border-primary/50 bg-card shadow-xl"
           : "border-border bg-muted",
       )}
     >
-      <div className="mb-6 flex items-center gap-2 sm:gap-3">
+      <div className="mb-4 flex items-center gap-3 sm:gap-4">
         <span className="inline-flex items-center rounded-md border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-sm font-bold text-primary">
           Step 2
         </span>
         <FileSpreadsheet className="size-5 shrink-0 text-primary" aria-hidden />
-        <h2 className="font-heading text-xl font-semibold tracking-tight">
+        <h2 className="font-heading text-xl font-semibold">
           Upload Names File (CSV / TXT)
         </h2>
       </div>
@@ -140,10 +140,10 @@ function StepNamesBody({
         aria-disabled={isBusy}
         data-dragging={isDragging ? "true" : undefined}
         className={cn(
-          "group w-full cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition-all sm:p-12",
-          "border-border hover:border-primary hover:bg-primary/4 hover:text-primary",
+          "group w-full cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition-all sm:p-12",
+          "border-border hover:border-primary hover:bg-primary/5 hover:text-primary",
           "peer-focus-visible:border-primary peer-focus-visible:ring-2 peer-focus-visible:ring-ring",
-          "data-[dragging=true]:border-primary data-[dragging=true]:bg-primary/6",
+          "data-[dragging=true]:border-primary data-[dragging=true]:bg-primary/5",
           isBusy && "pointer-events-none opacity-60",
         )}
       >
@@ -158,7 +158,7 @@ function StepNamesBody({
           One name per line &middot; leading numbers stripped automatically
         </p>
         {spreadsheetFile && (
-          <span className="mt-4 inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">
+          <span className="mt-4 inline-flex items-center rounded-md border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">
             Selected: {spreadsheetFile.name}
           </span>
         )}
