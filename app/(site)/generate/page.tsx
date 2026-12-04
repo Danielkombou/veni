@@ -1,6 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { StepDone } from "@/components/step-done";
@@ -434,66 +435,80 @@ export default function GeneratePage() {
         onEdit={() => setStep(1)}
       />
 
-      <StepNames
-        step={step}
-        spreadsheetFile={spreadsheetFile}
-        recipientCount={recipients.length}
-        isBusy={isNamesBusy}
-        onNamesPick={handleNamesPick}
-        onNext={() => setStep(Math.max(3, step))}
-        onEdit={() => setStep(2)}
-      />
+      <AnimatePresence initial={false}>
+        {step >= 2 && (
+          <StepNames
+            key="names"
+            step={step}
+            spreadsheetFile={spreadsheetFile}
+            recipientCount={recipients.length}
+            isBusy={isNamesBusy}
+            onNamesPick={handleNamesPick}
+            onNext={() => setStep(Math.max(3, step))}
+            onEdit={() => setStep(2)}
+          />
+        )}
 
-      <StepPosition
-        step={step}
-        columns={columns}
-        nameColumn={nameColumn}
-        setNameColumn={setNameColumn}
-        textPositions={textPositions}
-        setTextPositions={setTextPositions}
-        nameFormatOpts={nameFormatOpts}
-        setNameFormatOpts={setNameFormatOpts}
-        nameColor={nameColor}
-        setNameColor={setNameColor}
-        onNext={() => setStep(Math.max(4, step))}
-        onEdit={() => setStep(3)}
-      />
+        {step >= 3 && (
+          <StepPosition
+            key="position"
+            step={step}
+            columns={columns}
+            nameColumn={nameColumn}
+            setNameColumn={setNameColumn}
+            textPositions={textPositions}
+            setTextPositions={setTextPositions}
+            nameFormatOpts={nameFormatOpts}
+            setNameFormatOpts={setNameFormatOpts}
+            nameColor={nameColor}
+            setNameColor={setNameColor}
+            onNext={() => setStep(Math.max(4, step))}
+            onEdit={() => setStep(3)}
+          />
+        )}
 
-      <StepPreview
-        step={step}
-        templateDataUrl={templateDataUrl}
-        templateDims={templateDims}
-        recipients={recipients}
-        nameColumn={nameColumn}
-        textPositions={textPositions}
-        nameFormatOpts={nameFormatOpts}
-        nameColor={nameColor}
-        fontFamily={fontFamily}
-        setFontFamily={setFontFamily}
-        isGenerating={isGenerating}
-        generationProgress={generationProgress}
-        onGenerate={handleGenerate}
-        onCancel={handleCancel}
-        isFreeTier={isFreeTier}
-        freeTierLimit={FREE_ENTITLEMENT.certificateLimit ?? 1}
-        eventCreditLimit={
-          entitlement.requiresEventCredit
-            ? (entitlement.certificateLimit ?? undefined)
-            : undefined
-        }
-        eventCredits={entitlement.eventCredits}
-      />
+        {step >= 4 && (
+          <StepPreview
+            key="preview"
+            step={step}
+            templateDataUrl={templateDataUrl}
+            templateDims={templateDims}
+            recipients={recipients}
+            nameColumn={nameColumn}
+            textPositions={textPositions}
+            nameFormatOpts={nameFormatOpts}
+            nameColor={nameColor}
+            fontFamily={fontFamily}
+            setFontFamily={setFontFamily}
+            isGenerating={isGenerating}
+            generationProgress={generationProgress}
+            onGenerate={handleGenerate}
+            onCancel={handleCancel}
+            isFreeTier={isFreeTier}
+            freeTierLimit={FREE_ENTITLEMENT.certificateLimit ?? 1}
+            eventCreditLimit={
+              entitlement.requiresEventCredit
+                ? (entitlement.certificateLimit ?? undefined)
+                : undefined
+            }
+            eventCredits={entitlement.eventCredits}
+          />
+        )}
 
-      <StepDone
-        step={step}
-        recipientCount={generatedPdfs.length}
-        generatedPdfs={generatedPdfs}
-        onDownloadZip={handleDownloadZip}
-        onDownloadSingle={handleDownloadSingle}
-        onReset={handleReset}
-        isDownloading={isDownloading}
-        isFreeTier={!downloadsUnlocked}
-      />
+        {step === 5 && (
+          <StepDone
+            key="done"
+            step={step}
+            recipientCount={generatedPdfs.length}
+            generatedPdfs={generatedPdfs}
+            onDownloadZip={handleDownloadZip}
+            onDownloadSingle={handleDownloadSingle}
+            onReset={handleReset}
+            isDownloading={isDownloading}
+            isFreeTier={!downloadsUnlocked}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }
