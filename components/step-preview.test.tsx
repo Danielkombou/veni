@@ -380,11 +380,12 @@ describe("StepPreview pay-as-you-go event (250 cap)", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("offers the free tier a 5,000 FCFA event", () => {
+  it("drops the free-tier upsell paragraph from the preview step", () => {
     render(<StepPreview {...defaultProps} isFreeTier />);
 
-    const link = screen.getByRole("link", { name: /buy an event for/i });
-    expect(link).toHaveAttribute("href", "/onboarding?plan=pay-as-you-go");
-    expect(link).toHaveTextContent("5,000 FCFA");
+    expect(
+      screen.queryByRole("link", { name: /buy an event for/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/free plan/i)).not.toBeInTheDocument();
   });
 });
