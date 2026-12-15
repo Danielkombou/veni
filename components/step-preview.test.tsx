@@ -380,7 +380,7 @@ describe("StepPreview pay-as-you-go event (250 cap)", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("offers the free tier a 5,000 FCFA event", () => {
+  it("links free-tier event purchases to sign-up", () => {
     render(<StepPreview {...defaultProps} isFreeTier />);
 
     const link = screen.getByRole("link", { name: /buy an event for/i });

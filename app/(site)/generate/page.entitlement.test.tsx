@@ -135,7 +135,7 @@ describe("generator with a pay-as-you-go event credit", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /buy an event for/i }),
-    ).toBeInTheDocument();
+    ).toHaveAttribute("href", "/sign-up");
     expect(fetchMock).not.toHaveBeenCalledWith(
       "/api/billing/consume-event-credit",
       expect.anything(),
