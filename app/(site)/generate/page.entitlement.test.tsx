@@ -133,9 +133,10 @@ describe("generator with a pay-as-you-go event credit", () => {
     expect(
       await screen.findByRole("button", { name: /generate 1 certificate$/i }),
     ).toBeInTheDocument();
+    // The preview step no longer carries the free-tier upsell paragraph.
     expect(
-      screen.getByRole("link", { name: /buy an event for/i }),
-    ).toBeInTheDocument();
+      screen.queryByRole("link", { name: /buy an event for/i }),
+    ).not.toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalledWith(
       "/api/billing/consume-event-credit",
       expect.anything(),
