@@ -67,7 +67,7 @@ export function StepDone({
           <p className="text-sm text-muted-foreground">
             Free plan includes preview only.{" "}
             <Link
-              href="/onboarding?plan=pay-as-you-go"
+              href="/sign-up"
               className="font-medium text-primary underline-offset-4 hover:underline"
             >
               Buy an event for {formatFcfa(getDisplayPriceXaf("PAY_AS_YOU_GO"))}

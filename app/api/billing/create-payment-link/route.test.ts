@@ -95,7 +95,7 @@ describe("create-payment-link amounts", () => {
     expect(mocks.createLink).toHaveBeenCalledWith(
       expect.objectContaining({
         amount: 5_000,
-        redirectUrl: expect.stringContaining("plan=PAY_AS_YOU_GO"),
+        redirectUrl: expect.stringContaining("/generate"),
       }),
     );
     expect(mocks.paymentCreate).toHaveBeenCalledWith({

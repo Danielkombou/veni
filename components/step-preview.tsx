@@ -1,6 +1,7 @@
 "use client";
 
 import { m } from "motion/react";
+import Link from "next/link";
 import { STEP_MOTION } from "@/components/motion/step-motion";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -8,6 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { formatCertificateName } from "@/lib/nameFormat";
 import { FREE_PILOT_CERTIFICATE_LIMIT } from "@/lib/plans";
+import { formatFcfa, getDisplayPriceXaf } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 interface StepPreviewProps {
@@ -98,6 +100,7 @@ export function StepPreview({
     : isEventRun
       ? Math.min(recipients.length, eventCreditLimit)
       : recipients.length;
+  const isOverFreeLimit = isFreeTier && recipients.length > freeTierLimit;
   const isOverEventLimit = isEventRun && recipients.length > eventCreditLimit;
 
   const active = step === 4;
@@ -200,10 +203,28 @@ export function StepPreview({
 
             <p className="text-center text-xs text-muted-foreground">
               {`${effectiveCount} certificate${effectiveCount === 1 ? "" : "s"} will be generated at the page size your template implies`}
+              {isOverFreeLimit && (
+                <span> (free plan generates up to {freeTierLimit})</span>
+              )}
               {isOverEventLimit && (
                 <span>{` (one event holds up to ${eventCreditLimit})`}</span>
               )}
             </p>
+
+            {isFreeTier && (
+              <p className="text-center text-xs text-muted-foreground">
+                Free plan: you can generate up to {freeTierLimit} certificate
+                {freeTierLimit === 1 ? "" : "s"} for preview. Downloads unlock
+                with a pay-as-you-go event or a paid plan.{" "}
+                <Link
+                  href="/sign-up"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Buy an event for{" "}
+                  {formatFcfa(getDisplayPriceXaf("PAY_AS_YOU_GO"))}
+                </Link>
+              </p>
+            )}
 
             {isEventRun && (
               <p className="text-center text-xs text-muted-foreground">

@@ -23,7 +23,7 @@ describe("StepDone", () => {
     ).toBeDisabled();
     expect(screen.getByRole("link", { name: /buy an event/i })).toHaveAttribute(
       "href",
-      "/onboarding?plan=pay-as-you-go",
+      "/sign-up",
     );
     expect(screen.getByText(/5,000 FCFA/)).toBeInTheDocument();
   });
