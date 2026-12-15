@@ -64,7 +64,7 @@ export async function POST(request: Request) {
 
   const amount = getChargePriceXaf(plan);
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-  const redirectUrl = `${appUrl}/onboarding/complete?organizationId=${encodeURIComponent(organizationId)}${plan === "PAY_AS_YOU_GO" ? "&plan=PAY_AS_YOU_GO" : ""}`;
+  const redirectUrl = `${appUrl}/generate`;
 
   const externalId = `org_${organizationId}_${plan}_${Date.now()}`;
 
