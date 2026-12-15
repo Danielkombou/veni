@@ -42,35 +42,20 @@ afterEach(() => {
   window.history.pushState({}, "", "/");
 });
 
-describe("sign-up with the pay-as-you-go card", () => {
-  it("carries ?plan=pay-as-you-go into onboarding", async () => {
-    window.history.pushState({}, "", "/sign-up?plan=pay-as-you-go");
+describe("sign-up", () => {
+  it("routes straight to the generator", async () => {
     mocks.signUpEmail.mockResolvedValue({ error: null });
     render(<SignUpPage />);
 
     await submitForm();
 
     expect(mocks.signUpEmail).toHaveBeenCalledWith(
-      expect.objectContaining({
-        callbackURL: "/onboarding?plan=pay-as-you-go",
-      }),
-    );
-    expect(mocks.push).toHaveBeenCalledWith("/onboarding?plan=pay-as-you-go");
-    expect(screen.getByRole("link", { name: /sign in/i })).toHaveAttribute(
-      "href",
-      "/sign-in?plan=pay-as-you-go",
-    );
-  });
-
-  it("behaves as before without a plan", async () => {
-    mocks.signUpEmail.mockResolvedValue({ error: null });
-    render(<SignUpPage />);
-
-    await submitForm();
-
-    expect(mocks.signUpEmail).toHaveBeenCalledWith(
-      expect.objectContaining({ callbackURL: "/onboarding" }),
+      expect.objectContaining({ callbackURL: "/generate" }),
     );
     expect(mocks.push).toHaveBeenCalledWith("/generate");
+    expect(screen.getByRole("link", { name: /sign in/i })).toHaveAttribute(
+      "href",
+      "/sign-in",
+    );
   });
 });
