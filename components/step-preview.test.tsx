@@ -384,7 +384,7 @@ describe("StepPreview pay-as-you-go event (250 cap)", () => {
     render(<StepPreview {...defaultProps} isFreeTier />);
 
     const link = screen.getByRole("link", { name: /buy an event for/i });
-    expect(link).toHaveAttribute("href", "/onboarding?plan=pay-as-you-go");
+    expect(link).toHaveAttribute("href", "/sign-up");
     expect(link).toHaveTextContent("5,000 FCFA");
   });
 });
