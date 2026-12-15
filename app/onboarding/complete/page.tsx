@@ -76,16 +76,33 @@ export default async function OnboardingCompletePage({
       <CardContent className="flex flex-col gap-4">
         <p className="text-muted-foreground">{statusMessage}</p>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button render={<Link href="/generate" />} className="sm:flex-1">
-            Go to generator
-          </Button>
-          <Button
-            variant="outline"
-            render={<Link href="/onboarding" />}
-            className="sm:flex-1"
-          >
-            {isSuccess ? "View onboarding" : "Retry onboarding"}
-          </Button>
+          {isSuccess ? (
+            <>
+              <Button render={<Link href="/dashboard" />} className="sm:flex-1">
+                Go to dashboard
+              </Button>
+              <Button
+                variant="outline"
+                render={<Link href="/generate" />}
+                className="sm:flex-1"
+              >
+                Go to generator
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button render={<Link href="/generate" />} className="sm:flex-1">
+                Go to generator
+              </Button>
+              <Button
+                variant="outline"
+                render={<Link href="/onboarding" />}
+                className="sm:flex-1"
+              >
+                Retry onboarding
+              </Button>
+            </>
+          )}
         </div>
       </CardContent>
     </Card>

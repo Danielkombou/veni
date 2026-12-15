@@ -97,8 +97,10 @@ export default function OnboardingPage() {
         const payg = wantsPayAsYouGo();
         // Someone who already finished onboarding can still buy an event: they
         // land on the plan step with it selected instead of being sent away.
+        // Everyone else is finished here, so send them to the dashboard rather
+        // than bouncing them through the completion screen on every visit.
         if (json.completed && !payg) {
-          router.push("/onboarding/complete?plan=FREE_PILOT");
+          router.push("/dashboard");
           return;
         }
         const resumeStep = json.completed
