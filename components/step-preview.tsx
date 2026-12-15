@@ -175,7 +175,7 @@ export function StepPreview({
                   {freeTierLimit === 1 ? "" : "s"} for preview. Downloads unlock
                   with a pay-as-you-go event or a paid plan.{" "}
                   <Link
-                    href="/onboarding?plan=pay-as-you-go"
+                    href="/sign-up"
                     className="font-medium text-primary underline-offset-4 hover:underline"
                   >
                     Buy an event for{" "}
